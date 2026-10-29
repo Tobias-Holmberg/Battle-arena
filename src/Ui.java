@@ -1,0 +1,130 @@
+import java.util.Scanner;
+public class Ui {
+
+    static Scanner userInput = new Scanner(System.in);
+
+//-----------------------------------------------------------------------------------------------
+
+    public static void mainMenyUiInfo() {
+        System.out.println("⚔️ Welcome, Trainer, to the Battle Arena! ⚔️\n");
+        System.out.println("1. Create and register your Pokémon");
+        System.out.println("2. Select a Pokémon to fight with");
+        System.out.println("3. Find a Pokémon to battle");
+        System.out.println("4. Heal all your Pokémon");
+        System.out.println("5. Exit the game");
+        System.out.print("\nEnter your choice: ");
+    }
+    public static void mainMenyUi() {
+        mainMenyUiInfo();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{registerPokemonUi();} //  Don't accept number as string to Reg
+            case 2->{} // Choice existing Pokemon searchPokemon();
+            case 3->{} //Play  //findPokemond();
+            case 4->{} //Heal  //Heals()
+            case 5->{} //Exit  //exit();
+            default -> {} //Error msg
+        }
+    }
+
+//-----------------------------------------------------------------------------------------------
+
+    public static void registerPokemonInfo() {
+        System.out.println("1. Give your Pokémon a name");      //Lop tills man får ett namn
+        System.out.println("2. Assign a type");                 //Lop tills man får en giltig type
+        System.out.println("3. Pick your Pokémon’s attacks");   //Behöver en arraylist med olika attacker per element
+        System.out.println("4. Select a defensive trait");      //Behöver en arraylist med olika defensive per element
+        System.out.print("Choose an option: ");
+    }
+
+    static Pokemon pokemon;
+
+    public static void registerPokemonUi() {
+        registerPokemonInfo();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{pokemon.getName();}
+            case 2->{}
+            case 3->{}
+            case 4->{}
+            default -> {}
+        }
+    }
+
+//-----------------------------------------------------------------------------------------------
+
+    public static void combatUiInfo() {
+        System.out.println("1. Attack");
+        System.out.println("2. Deffance");
+        System.out.println("3. ");
+        System.out.println("4. Heal");
+        System.out.println("Select your next move: ");
+    }
+    public static void combatUi() {
+        combatUiInfo();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{}
+            case 2->{}
+            case 3->{}
+            case 4->{}
+            default -> {}
+        }
+    }
+
+//-----------------------------------------------------------------------------------------------
+
+    public static void attackInfoUi() {
+        System.out.println("1. Name");
+        System.out.println("2. Name2");
+        System.out.println("3. Name3 ");
+        System.out.println("Select your attack: ");
+    }
+    public static void attackUi() {
+        attackInfoUi();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{}
+            case 2->{}
+            case 3->{}
+            default -> {}
+        }
+    }
+
+//-----------------------------------------------------------------------------------------------
+
+    public static void defenseInfoUi() {
+        System.out.println("1. defense");
+        System.out.println("2. defense");
+        System.out.println("3. defense ");
+        System.out.println("Select your defense: ");
+    }
+    public static void defenseUi() {
+        defenseInfoUi();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{}
+            case 2->{}
+            case 3->{}
+            default -> {}
+        }
+    }
+//-----------------------------------------------------------------------------------------------
+    public static void healInfoUi() {
+        System.out.println("1. Small");
+        System.out.println("2. medium");
+        System.out.println("3. Large ");
+        System.out.println("Select your heal: ");
+    }
+    public static void healUi() {
+        healInfoUi();
+        int input = userInput.nextInt();
+        switch(input){
+            case 1->{}
+            case 2->{}
+            case 3->{}
+            default -> {}
+        }
+    }
+
+}
