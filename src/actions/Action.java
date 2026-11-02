@@ -6,5 +6,5 @@ public interface Action {
 
     String getDescription();
     int getManaCost();
-    void execute(Pokemon player, Pokemon target);
+    boolean execute(Pokemon player, Pokemon target);
 }

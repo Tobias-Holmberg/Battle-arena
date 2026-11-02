@@ -1,29 +1,16 @@
 package actions;
 
-import pokemon.Pokemon;
-
-public class Ember implements Attack{
+public class Ember extends Attack {
 
     private static final int MANA_COST = 4;
     private static final int DAMAGE = 40;
 
+    public Ember() {
+        super(MANA_COST, DAMAGE);
+    }
+
     @Override
     public String getDescription() {
-        return "Fire attack Ember";
-    }
-
-    @Override
-    public int getManaCost() {
-        return MANA_COST;
-    }
-
-    public int getDamage(){
-        return DAMAGE;
-    }
-
-    @Override
-    public void execute(Pokemon player, Pokemon target) {
-        System.out.println("Pokemon " + target.getName() + " takes " + getDamage() + " HP damage.");
-        target.takeDamage(DAMAGE);
+        return "Fire attack Ember " + super.getDescription();
     }
 }

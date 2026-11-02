@@ -1,6 +1,10 @@
 package pokemon;
 
 import actions.Action;
+import actions.Defence;
+import actions.NormalAttack;
+import actions.NormalDefence;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +17,7 @@ public abstract class Pokemon {
     private final int maxMana;
     private int currentMana;
     private final List<Action> actions = new ArrayList<>();
+    private Defence activeDefence;
 
     public Pokemon(String name, String type, int maxHealth, int maxMana) {
         this.name = name;
@@ -21,6 +26,9 @@ public abstract class Pokemon {
         this.maxHealth = maxHealth;
         currentHealth = maxHealth;
         currentMana = maxMana;
+
+        addAction(new NormalAttack());
+        addAction(new NormalDefence());
     }
 
     public String getName() {
@@ -51,6 +59,10 @@ public abstract class Pokemon {
         return actions;
     }
 
+    public Defence getActiveDefence() {
+        return activeDefence;
+    }
+
     public void addAction (Action action){
         actions.add(action);
     }
@@ -61,5 +73,27 @@ public abstract class Pokemon {
             throw new IllegalArgumentException("Negative damage");
         }
         currentHealth = Math.max(0, currentHealth - damage);
+    }
+
+    public boolean spendMana(int mana) {
+        if (mana < 0) {
+            throw new IllegalArgumentException("Negative mana");
+        }
+        if (currentMana < mana) {
+            return false;
+        }
+        currentMana -= mana;
+        return true;
+    }
+
+    public void setActiveDefence(Defence defence){
+        activeDefence = defence;
+    }
+
+    @Override
+    public String toString(){
+        return "Pokemon " + getName() + " ("
+                + getCurrentHealth() + " HP, "
+                + getCurrentMana() + " mana)";
     }
 }

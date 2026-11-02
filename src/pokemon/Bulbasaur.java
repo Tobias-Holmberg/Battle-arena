@@ -1,5 +1,6 @@
 package pokemon;
 
+import actions.ProtectiveBarrier;
 import actions.VineWhip;
 
 public class Bulbasaur extends Pokemon{
@@ -12,5 +13,6 @@ public class Bulbasaur extends Pokemon{
     public Bulbasaur() {
         super(NAME, TYPE, MAX_HEALTH, MAX_MANA);
         addAction(new VineWhip());
+        addAction(new ProtectiveBarrier());
     }
 }
