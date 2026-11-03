@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Cubone extends Pokemon {
 
@@ -8,12 +8,12 @@ public class Cubone extends Pokemon {
     private static final int MAX_MANA = 25;
 
     public Cubone(int currentHealth, int currentMana) {
-        super(CUBONE, ElementType.GROUND, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+        super(CUBONE, ElementType.GROUND, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.BONE_CLUB);
-        addAttack(AttackList.HEADBUTT);
-        addAttack(AttackList.BONEMERANG);
-        addAttack(AttackList.EARTHQUAKE);
+        addAction(AttackList.BONE_CLUB);
+        addAction(AttackList.HEADBUTT);
+        addAction(AttackList.BONEMERANG);
+        addAction(AttackList.EARTHQUAKE);
     }
 }
 

@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Eevee extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Eevee extends Pokemon {
     private static final int MAX_HEALTH = 110;
     private static final int MAX_MANA = 25;
 
-    public Eevee(int currentHealth, int currentMana) {
-        super(EEVEE, ElementType.NORMAL, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Eevee() {
+        super(EEVEE, ElementType.NORMAL, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.TACKLE);
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.BITE);
-        addAttack(AttackList.SWIFT);
+        addAction(AttackList.TACKLE);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.BITE);
+        addAction(AttackList.SWIFT);
     }
 }
 

@@ -1,8 +1,8 @@
 package game;
 
-import pokemon.Bulbasaur;
-import pokemon.Charmander;
-import pokemon.Pokemon;
+import pokemons.Bulbasaur;
+import pokemons.Charmander;
+import pokemons.Pokemon;
 
 public class Test {
     public static void main(String[] args) {

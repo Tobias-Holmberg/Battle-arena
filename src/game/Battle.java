@@ -2,7 +2,7 @@ package game;
 
 import actions.Action;
 import actions.Attack;
-import pokemon.Pokemon;
+import pokemons.Pokemon;
 
 import java.util.List;
 import java.util.Random;

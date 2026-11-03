@@ -1,16 +1,16 @@
-import Attacks.Attacks;
-import Pokemons.Vaporeon;
+import actions.Action;
+import pokemons.Vaporeon;
 
 public class Main {
     public static void main(String[] args) {
 
 
-        Vaporeon vaporeon = new Vaporeon(12,12);
+        Vaporeon vaporeon = new Vaporeon();
 
         System.out.println(vaporeon.getName() + " " + vaporeon.getType());
 
-        for (Attacks attacks : vaporeon.getAttacks()) {
-            System.out.println(attacks.getName() + " " + attacks.getType());
+        for (Action attack : vaporeon.getActions()) {
+            System.out.println(attack.getDescription());
         }
 
         //Ui.mainMenyUi();

@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Charmander extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Charmander extends Pokemon {
     private static final int MAX_HEALTH = 105;
     private static final int MAX_MANA = 25;
 
-    public Charmander(int currentHealth, int currentMana) {
-        super(CHARMANDER, ElementType.FIRE, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Charmander() {
+        super(CHARMANDER, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.SCRATCH);
-        addAttack(AttackList.EMBER);
-        addAttack(AttackList.FIRE_FANG);
-        addAttack(AttackList.FLAMETHROWER);
+        addAction(AttackList.SCRATCH);
+        addAction(AttackList.EMBER);
+        addAction(AttackList.FIRE_FANG);
+        addAction(AttackList.FLAMETHROWER);
     }
 }
     /*

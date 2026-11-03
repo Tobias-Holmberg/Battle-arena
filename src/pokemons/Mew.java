@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Mew extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Mew extends Pokemon {
     private static final int MAX_HEALTH = 135;
     private static final int MAX_MANA = 25;
 
-    public Mew(int currentHealth, int currentMana) {
-        super(MEW, ElementType.PSYCHIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Mew() {
+        super(MEW, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.POUND);
-        addAttack(AttackList.CONFUSION);
-        addAttack(AttackList.ANCIENT_POWER);
-        addAttack(AttackList.PSYCHIC);
+        addAction(AttackList.POUND);
+        addAction(AttackList.CONFUSION);
+        addAction(AttackList.ANCIENT_POWER);
+        addAction(AttackList.PSYCHIC);
     }
 }
 /*

@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Espeon extends Pokemon {
 
@@ -8,12 +8,12 @@ public class Espeon extends Pokemon {
     private static final int MAX_MANA = 25;
 
     public Espeon(int currentHealth, int currentMana) {
-        super(EPSEON, ElementType.PSYCHIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+        super(EPSEON, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.CONFUSION);
-        addAttack(AttackList.PSYBEAM);
-        addAttack(AttackList.PSYCHIC);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.CONFUSION);
+        addAction(AttackList.PSYBEAM);
+        addAction(AttackList.PSYCHIC);
     }
 }
 /*

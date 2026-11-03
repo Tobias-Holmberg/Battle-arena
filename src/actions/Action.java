@@ -1,6 +1,6 @@
 package actions;
 
-import pokemon.Pokemon;
+import pokemons.Pokemon;
 
 public interface Action {
 

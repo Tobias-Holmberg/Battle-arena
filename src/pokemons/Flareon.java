@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Flareon extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Flareon extends Pokemon {
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Flareon(int currentHealth, int currentMana) {
-        super(FLAREON, ElementType.FIRE, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Flareon() {
+        super(FLAREON, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.EMBER);
-        addAttack(AttackList.FIRE_FANG);
-        addAttack(AttackList.FLAMETHROWER);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.EMBER);
+        addAction(AttackList.FIRE_FANG);
+        addAction(AttackList.FLAMETHROWER);
     }
 }
 /*
