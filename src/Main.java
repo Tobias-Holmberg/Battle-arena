@@ -1,8 +1,23 @@
+import Attacks.Attacks;
+import Pokemons.Vaporeon;
+
 public class Main {
     public static void main(String[] args) {
 
 
-        Ui.mainMenyUi();
+        Vaporeon vaporeon = new Vaporeon(12,12);
+
+        System.out.println(vaporeon.getName() + " " + vaporeon.getType());
+
+        for (Attacks attacks : vaporeon.getAttacks()) {
+            System.out.println(attacks.getName() + " " + attacks.getType());
+        }
+
+        //Ui.mainMenyUi();
+
+
+
+
         /*
         Klasser
 
@@ -53,7 +68,7 @@ public class Main {
 
         ------------------------
 
-        Attacks
+        Attacks.Attacks
         asdasd
         asdasd
         asdasd
