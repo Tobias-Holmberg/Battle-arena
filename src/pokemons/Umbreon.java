@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import attacks.AttackList;
 
 public class Umbreon extends Pokemon {
 

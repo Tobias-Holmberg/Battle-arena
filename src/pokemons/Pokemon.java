@@ -1,6 +1,6 @@
-package Pokemons;
+package pokemons;
 
-import Attacks.Attacks;
+import attacks.Attack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,7 @@ public class Pokemon {
     private int CurrentHealth;
     private int CurrentMana;
 
-    private final List<Attacks> attacks = new ArrayList<>();
+    private final List<Attack> attacks = new ArrayList<>();
 
     //----------------------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ public class Pokemon {
     public int getCurrentHealth() {return CurrentHealth;}
     public int getCurrentMana() {return CurrentMana;}
 
-    public List<Attacks> getAttacks() {return attacks;}
+    public List<Attack> getAttacks() {return attacks;}
 
     //----------------------------------------------------------------------------------
     // Setters
@@ -50,5 +50,5 @@ public class Pokemon {
 
     //----------------------------------------------------------------------------------
 
-    public void addAttack(Attacks attack) {attacks.add(attack);}
+    public void addAttack(Attack attack) {attacks.add(attack);}
 }

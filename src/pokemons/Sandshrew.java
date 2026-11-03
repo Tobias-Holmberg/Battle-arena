@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import attacks.AttackList;
 
 public class Sandshrew extends Pokemon {
 
@@ -11,7 +11,7 @@ public class Sandshrew extends Pokemon {
         super(SANDSHREW, ElementType.GROUND, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
 
         addAttack(AttackList.SCRATCH);
-        addAttack(AttackList.SAND_ATTACK);
+        addAttack(AttackList.SAND_ATTACK); // Gör om
         addAttack(AttackList.ROLLOUT);
         addAttack(AttackList.EARTHQUAKE);
     }

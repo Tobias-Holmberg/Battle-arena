@@ -1,4 +1,4 @@
-package Pokemons;
+package pokemons;
 
 public enum ElementType {
     BUG("Bug"),
@@ -24,3 +24,5 @@ public enum ElementType {
     ElementType(String displayElement) {this.displayElement = displayElement;}
     public String getDisplayName() {return displayElement;}
 }
+
+// Skapa

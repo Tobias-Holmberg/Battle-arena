@@ -1,5 +1,5 @@
-import Attacks.Attacks;
-import Pokemons.Vaporeon;
+import attacks.Attack;
+import pokemons.Vaporeon;
 
 public class Main {
     public static void main(String[] args) {
@@ -9,7 +9,7 @@ public class Main {
 
         System.out.println(vaporeon.getName() + " " + vaporeon.getType());
 
-        for (Attacks attacks : vaporeon.getAttacks()) {
+        for (Attack attacks : vaporeon.getAttacks()) {
             System.out.println(attacks.getName() + " " + attacks.getType());
         }
 

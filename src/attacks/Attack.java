@@ -1,14 +1,14 @@
-package Attacks;
+package attacks;
 
-import Pokemons.ElementType;
+import pokemons.ElementType;
 
-public class Attacks {
+public class Attack {
     private String name;
     private ElementType type;
     private int damage;
     private int manaCost;
 
-    public Attacks(String name, ElementType type, int damage, int manaCost) {
+    public Attack(String name, ElementType type, int damage, int manaCost) {
         this.name = name;
         this.type = type;
         this.damage = damage;

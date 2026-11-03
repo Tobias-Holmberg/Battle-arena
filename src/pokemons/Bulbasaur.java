@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import attacks.AttackList;
 
 public class Bulbasaur extends Pokemon {
     private static final String BULBASAUR = "Bulbasaur";
@@ -12,7 +12,7 @@ public class Bulbasaur extends Pokemon {
 
         addAttack(AttackList.TACKLE);
         addAttack(AttackList.RAZOR_LEAF);
-        addAttack(AttackList.POISON_POWDER);
+        addAttack(AttackList.POISON_POWDER);//Göra om
         addAttack(AttackList.MEGA_DRAIN);
     }
 }
