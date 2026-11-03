@@ -1,47 +1,51 @@
-public class Bulbasaur extends PokemonFactory {
-    private static final String BULBASAUR = "Pokemons.Bulbasaur";
-    //private static final String TYPE = "Grass";
+package Pokemons;
+import Attacks.AttackList;
 
-    private static final int MAX_HEALTH = 80;
+public class Bulbasaur extends Pokemon {
+    private static final String BULBASAUR = "Bulbasaur";
+
+    private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Bulbasaur(String name, PokemonType type, int maxHealth, int currentHealth, int maxMana, int currentMana) {
-        super(BULBASAUR, PokemonType.GRASS, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Bulbasaur(int currentHealth, int currentMana) {
+        super(BULBASAUR, ElementType.GRASS, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+
+        addAttack(AttackList.TACKLE);
+        addAttack(AttackList.RAZOR_LEAF);
+        addAttack(AttackList.POISON_POWDER);
+        addAttack(AttackList.MEGA_DRAIN);
     }
-
-    @Override
-    public Boolean checkTargetType() {
-        if (this.getType().equals(PokemonType.FIRE)) {
-            //Water gun * 2 damage
-
-        }
-        return true;
-    }
-
+}
     /*
 
-    Ny Pokemons.Bulbasaur HP: 80
-    Ny Pokemons.Bulbasaur mana: 25
+        HP: 115 (basstat)
+        Mana: 25
+        Grass
+        Super effective mot: Grass
 
-    🌿 1. Razor Leaf
-        Skada: 15
-        Mana: 5
-        → Motsvarar Vaporeons Water Gun i styrka.
-
-    ☠️ 2. Poison Powder
-        Effekt: Poison
-        Mana: 5
-        → Ger Pokemons.Bulbasaur en unik fördel som Vaporeon inte har.
-
-    🌿 3. Mega Drain
-        Skada: 12
-        Helar 50% av skadan
-        Mana: 6
-        → Ger Pokemons.Bulbasaur hållbarhet som matchar Vaporeons tank‑känsla.
-
-    🐾 4. Tackle
-        Skada: 10
+        Tackle
+        Damage: 10
         Mana: 3
-        → Billig attack, motsvarar Vaporeons Quick Attack.
-     */
-}
+        Typ: Normal
+        Bulbasaurs basattack, motsvarar Quick Attack hos Eeveelutions.
+
+        Razor Leaf
+        Damage: 15
+        Mana: 5
+        Typ: Grass
+        Motsvarar Ember / Water Gun / Thunder Shock / Confusion.
+
+        Poison Powder
+        Damage: 0 (status)
+        Mana: 5
+        Typ: Poison
+        Ger poison‑effekt som skadar varje runda.
+        Motsvarar Bite / Fire Fang / Thunder Fang i “värde”, fast som kontroll‑move.
+
+        Mega Drain
+        Damage: 12
+        Mana: 6
+        Typ: Grass
+        Helar Bulbasaur för 50% av skadan.
+        Motsvarar Flamethrower / Thunder / Psychic / Aqua Tail i total nytta, men som sustain‑move.
+*/

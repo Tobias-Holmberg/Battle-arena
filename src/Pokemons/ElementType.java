@@ -1,6 +1,6 @@
 package Pokemons;
 
-public enum PokemonType {
+public enum ElementType {
     BUG("Bug"),
     DARK("Dark"),
     DRAGON("Dragon"),
@@ -19,8 +19,8 @@ public enum PokemonType {
     STEEL("Steel"),
     WATER("Water");
 
-    private final String displayname;
+    private final String displayElement;
 
-    PokemonType(String displayname) {this.displayname = displayname;}
-    public String getDisplayName() {return displayname;}
+    ElementType(String displayElement) {this.displayElement = displayElement;}
+    public String getDisplayName() {return displayElement;}
 }

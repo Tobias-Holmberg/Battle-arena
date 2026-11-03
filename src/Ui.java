@@ -7,7 +7,7 @@ public class Ui {
 
     public static void mainMenyUiInfo() {
         System.out.println("⚔️ Welcome, Trainer, to the Battle Arena! ⚔️\n");
-        System.out.println("1. Create and register your Pokémon");
+        System.out.println("1. Create and register your own Pokémon");
         System.out.println("2. Select a Pokémon to fight with");
         System.out.println("3. Find a Pokémon to battle");
         System.out.println("4. Heal all your Pokémon");
@@ -26,6 +26,47 @@ public class Ui {
             default -> {} //Error msg
         }
     }
+//-----------------------------------------------------------------------------------------------
+
+
+
+    public static void PokemonsInfo() {
+        System.out.println("1. Fire ");
+        System.out.println("2. Grass");
+        System.out.println("3. Water");
+        System.out.println("4. ");
+        System.out.println("5. Exit the game");
+        System.out.print("\nEnter your choice: ");
+    }
+
+    public static void switchtype() {
+
+        String input = userInput.nextLine();// ändra sen
+        switch (input) { // Type Enum
+            case "Bug" -> {}
+            case "Dark" -> {}
+            case "Dragon" -> {}
+            case "Electric" -> {}
+            case "Fighting" -> {}
+            case "Fire" -> {}
+            case "Flying" -> {}
+            case "Ghost" -> {}
+            case "Grass" -> {}
+            case "Ground" -> {}
+            case "Ice" -> {}
+            case "Normal" -> {}
+            case "Poison" -> {}
+            case "Psychic" -> {}
+            case "Rock" -> {}
+            case "Steel" -> {}
+            case "Water" -> { }// Skpar objekt Vaporeon
+            default -> {}
+        }
+    }
+
+
+
+
 
 //-----------------------------------------------------------------------------------------------
 
@@ -37,13 +78,11 @@ public class Ui {
         System.out.print("Choose an option: ");
     }
 
-    static Pokemon pokemon;
-
     public static void registerPokemonUi() {
         registerPokemonInfo();
         int input = userInput.nextInt();
         switch(input){
-            case 1->{pokemon.getName();}
+            case 1->{}
             case 2->{}
             case 3->{}
             case 4->{}

@@ -1,37 +1,48 @@
-public class Charmander extends PokemonFactory{
-    private static final String CHARMANDER = "Charmander";
-    //private static final String TYPE = "Fire";
+package Pokemons;
+import Attacks.AttackList;
 
-    private static final int MAX_HEALTH = 75;
+public class Charmander extends Pokemon {
+
+    private static final String CHARMANDER = "Charmander";
+    private static final int MAX_HEALTH = 105;
     private static final int MAX_MANA = 25;
 
+    public Charmander(int currentHealth, int currentMana) {
+        super(CHARMANDER, ElementType.FIRE, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
 
-    public Charmander(String name, PokemonType type, int maxHealth, int currentHealth, int maxMana, int currentMana) {
-        super(CHARMANDER, PokemonType.FIRE, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+        addAttack(AttackList.SCRATCH);
+        addAttack(AttackList.EMBER);
+        addAttack(AttackList.FIRE_FANG);
+        addAttack(AttackList.FLAMETHROWER);
     }
-
-    /*
-    Ny Charmander HP: 75
-    Ny Charmander mana: 25
-
-    🔥 1. Ember
-        Skada: 12
-        Mana: 4
-        → Charmanders motsvarighet till Razor Leaf / Water Gun.
-
-    🔥 2. Fire Fang
-        Skada: 18
-        Mana: 7
-        → Lite dyrare, motsvarar Vaporeons Aqua Tail i styrka.
-
-    🐾 3. Scratch
-        Skada: 10
-        Mana: 3
-        → Billig attack, motsvarar Bulbasaurs Tackle och Vaporeons Quick Attack.
-
-    🔥 4. Flamethrower
-        Skada: 25
-        Mana: 10
-        → Charmanders “stora attack”, motsvarar Vaporeons starkare moves.
-    */
 }
+    /*
+        HP: 105 (basstat)
+        Mana: 25
+        Fire
+        Super effective mot: Grass
+
+        Scratch
+        Damage: 10
+        Mana: 3
+        Typ: Normal
+        Charmanders basattack, motsvarar Quick Attack / Tackle.
+
+        Ember
+        Damage: 15
+        Mana: 5
+        Typ: Fire
+        Charmanders standard‑eldattack, motsvarar Water Gun / Razor Leaf / Thunder Shock / Confusion.
+
+        Fire Fang
+        Damage: 18
+        Mana: 7
+        Typ: Fire
+        Charmanders “mellanattack”, motsvarar Bite / Thunder Fang / Psybeam.
+
+        Flamethrower
+        Damage: 25
+        Mana: 10
+        Typ: Fire
+        Charmanders starkaste attack, motsvarar Aqua Tail / Thunder / Psychic / Dark Pulse.
+    */

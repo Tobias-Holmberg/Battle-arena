@@ -1,10 +1,14 @@
+package Attacks;
+
+import Pokemons.ElementType;
+
 public class Attacks {
     private String name;
-    private AttackType type;
+    private ElementType type;
     private int damage;
     private int manaCost;
 
-    public Attacks(String name, AttackType type, int damage, int manaCost) {
+    public Attacks(String name, ElementType type, int damage, int manaCost) {
         this.name = name;
         this.type = type;
         this.damage = damage;
@@ -14,7 +18,7 @@ public class Attacks {
     //----------------------------------------------------------------------------------
     // Getters
     public String getName() {return name;}
-    public AttackType getType() {return type;}
+    public ElementType getType() {return type;}
     public int getDamage() {return damage;}
     public int getManaCost() {return manaCost;}
 }
