@@ -1,14 +1,14 @@
 package pokemons;
 import attacks.AttackList;
+import static pokemons.PokemonSpecies.CUBONE;
+import static pokemons.ElementType.GROUND;
 
 public class Cubone extends Pokemon {
-
-    private static final String CUBONE = "Cubone";
     private static final int MAX_HEALTH = 120;
     private static final int MAX_MANA = 25;
 
-    public Cubone(int currentHealth, int currentMana) {
-        super(CUBONE, ElementType.GROUND, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Cubone() {
+        super(CUBONE, GROUND, MAX_HEALTH, MAX_MANA);
 
         addAttack(AttackList.BONE_CLUB);
         addAttack(AttackList.HEADBUTT);
@@ -27,7 +27,7 @@ public class Cubone extends Pokemon {
         Damage: 10
         Mana: 3
         Typ: Ground
-        Cubones basattack, motsvarar Tackle / Scratch / Quick Attack i styrka.
+        Cubone basattack, motsvarar Tackle / Scratch / Quick Attack i styrka.
 
         Headbutt
         Damage: 15
@@ -39,11 +39,11 @@ public class Cubone extends Pokemon {
         Damage: 18
         Mana: 7
         Typ: Ground
-        Cubones signaturattack, motsvarar Bite / Fire Fang / Thunder Fang / Psybeam.
+        Cubone signaturattack, motsvarar Bite / Fire Fang / Thunder Fang / Psybeam.
 
         Earthquake
         Damage: 25
         Mana: 10
         Typ: Ground
-        Cubones starkaste attack, motsvarar Flamethrower / Aqua Tail / Thunder / Psychic / Dark Pulse.
+        Cubone starkaste attack, motsvarar Flamethrower / Aqua Tail / Thunder / Psychic / Dark Pulse.
 */

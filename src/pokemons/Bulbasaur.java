@@ -2,13 +2,11 @@ package pokemons;
 import attacks.AttackList;
 
 public class Bulbasaur extends Pokemon {
-    private static final String BULBASAUR = "Bulbasaur";
-
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Bulbasaur(int currentHealth, int currentMana) {
-        super(BULBASAUR, ElementType.GRASS, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Bulbasaur() {
+        super(PokemonSpecies.BULBASAUR, ElementType.GRASS, MAX_HEALTH, MAX_MANA);
 
         addAttack(AttackList.TACKLE);
         addAttack(AttackList.RAZOR_LEAF);

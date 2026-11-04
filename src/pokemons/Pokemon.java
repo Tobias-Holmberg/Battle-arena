@@ -6,7 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Pokemon {
-    private String name;
+
+    private PokemonSpecies name;
     private ElementType type;
 
     private final int MaxHealth;
@@ -19,17 +20,18 @@ public class Pokemon {
 
     //----------------------------------------------------------------------------------
 
-    public Pokemon(String name, ElementType type, int maxHealth, int currentHealth, int maxMana, int currentMana) {
+    public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
         this.name = name;
+        this.type = type;
         MaxHealth = maxHealth;
-        CurrentHealth = currentHealth;
         MaxMana = maxMana;
-        CurrentMana = currentMana;
+        CurrentHealth = maxHealth;
+        CurrentMana = MaxMana;
     }
 
     //----------------------------------------------------------------------------------
     // Getters
-    public String getName() {return name;}
+    public PokemonSpecies getName() {return name;}
     public ElementType getType() {return type;}
 
     public int getMaxHealth() {return MaxHealth;}
@@ -42,7 +44,7 @@ public class Pokemon {
 
     //----------------------------------------------------------------------------------
     // Setters
-    public void setName(String name) {this.name = name;}
+    public void setName(PokemonSpecies name) {this.name = name;}
     public void setType(ElementType type) {this.type = type;}
 
     public void setCurrentHealth(int currentHealth) {CurrentHealth = currentHealth;}

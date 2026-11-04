@@ -28,8 +28,7 @@ public class Ui {
     }
 //-----------------------------------------------------------------------------------------------
 
-
-
+    // Options 2
     public static void PokemonsInfo() {
         System.out.println("1. Fire ");
         System.out.println("2. Grass");
@@ -63,6 +62,21 @@ public class Ui {
             default -> {}
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
