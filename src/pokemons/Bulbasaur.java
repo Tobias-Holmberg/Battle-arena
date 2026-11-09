@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Bulbasaur extends Pokemon {
     private static final String BULBASAUR = "Bulbasaur";
@@ -14,6 +15,9 @@ public class Bulbasaur extends Pokemon {
         addAction(AttackList.RAZOR_LEAF);
         addAction(AttackList.POISON_POWDER);
         addAction(AttackList.MEGA_DRAIN);
+        addAction(DefenceList.SLEEP_POWDER);
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.AMNESIA);
     }
 }
     /*

@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Charmander extends Pokemon {
 
@@ -14,6 +15,9 @@ public class Charmander extends Pokemon {
         addAction(AttackList.EMBER);
         addAction(AttackList.FIRE_FANG);
         addAction(AttackList.FLAMETHROWER);
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.SMOKESCREEN);
+        addAction(DefenceList.PROTECT);
     }
 }
     /*

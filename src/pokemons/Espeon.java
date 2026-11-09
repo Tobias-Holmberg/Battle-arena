@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Espeon extends Pokemon {
 
@@ -14,6 +15,9 @@ public class Espeon extends Pokemon {
         addAction(AttackList.CONFUSION);
         addAction(AttackList.PSYBEAM);
         addAction(AttackList.PSYCHIC);
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.LIGHT_SCREEN);
+        addAction(DefenceList.REFLECT);
     }
 }
 /*

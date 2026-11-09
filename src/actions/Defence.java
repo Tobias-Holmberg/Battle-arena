@@ -1,19 +1,34 @@
 package actions;
 
+import pokemons.ElementType;
 import pokemons.Pokemon;
 
-public abstract class Defence implements Action{
+public class Defence implements Action{
+    private final String name;
+    private final ElementType type;
     private final int manaCost;
+    private final double damageReductionFactor;
 
-    public Defence(int manaCost) {
+    public Defence(String name, ElementType type, int manaCost, double damageReductionFactor) {
+        this.name = name;
+        this.type = type;
         this.manaCost = manaCost;
+
+        if (damageReductionFactor < 1) {
+            throw new IllegalArgumentException("Damage reduction factor should be >= 1");
+        } else {
+            this.damageReductionFactor = damageReductionFactor;
+        }
     }
 
-    public abstract int reduceDamage(int damage);
+    public int reduceDamage(int damage) {
+        return Math.max(0, (int) (damage/damageReductionFactor));
+    }
 
     @Override
     public String getDescription(){
-        return getManaCost() + " mana";
+        return type + " defence " + name + " (damage reduction factor " + damageReductionFactor
+                + ", " + getManaCost() + " mana)";
     }
 
     @Override

@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Eevee extends Pokemon {
 
@@ -14,6 +15,9 @@ public class Eevee extends Pokemon {
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.BITE);
         addAction(AttackList.SWIFT);
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.PROTECT);
+        addAction(DefenceList.ENDURE);
     }
 }
 

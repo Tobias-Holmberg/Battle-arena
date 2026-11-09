@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Cubone extends Pokemon {
 
@@ -14,6 +15,9 @@ public class Cubone extends Pokemon {
         addAction(AttackList.HEADBUTT);
         addAction(AttackList.BONEMERANG);
         addAction(AttackList.EARTHQUAKE);
+        addAction(AttackList.TACKLE);
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.DETECT);
     }
 }
 
