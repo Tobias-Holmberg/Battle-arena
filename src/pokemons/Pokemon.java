@@ -3,7 +3,6 @@ package pokemons;
 import actions.Action;
 import actions.Attack;
 import actions.Defence;
-import actions.NormalDefence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +27,7 @@ public abstract class Pokemon {
         currentMana = maxMana;
 
         addAction(new Attack("Base Attack", ElementType.NORMAL, 0, 3));
-        addAction(new NormalDefence());
+        addAction(new Defence("Base Defence", ElementType.NORMAL, 0, 1.1));
     }
 
     public String getName() {
