@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Squirtle extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Squirtle extends Pokemon {
     private static final int MAX_HEALTH = 120;
     private static final int MAX_MANA = 25;
 
-    public Squirtle(int currentHealth, int currentMana) {
-        super(SQUIRTLE, ElementType.WATER, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Squirtle() {
+        super(SQUIRTLE, ElementType.WATER, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.TACKLE);
-        addAttack(AttackList.WATER_GUN);
-        addAttack(AttackList.BITE);
-        addAttack(AttackList.AQUA_TAIL);
+        addAction(AttackList.TACKLE);
+        addAction(AttackList.WATER_GUN);
+        addAction(AttackList.BITE);
+        addAction(AttackList.AQUA_TAIL);
     }
 }
 

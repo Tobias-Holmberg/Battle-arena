@@ -1,8 +1,8 @@
-package pokemon;
+package pokemons;
 
 import actions.Action;
+import actions.Attack;
 import actions.Defence;
-import actions.NormalAttack;
 import actions.NormalDefence;
 
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import java.util.List;
 public abstract class Pokemon {
 
     private final String name;
-    private final String type;
+    private final ElementType type;
     private final int maxHealth;
     private int currentHealth;
     private final int maxMana;
@@ -19,7 +19,7 @@ public abstract class Pokemon {
     private final List<Action> actions = new ArrayList<>();
     private Defence activeDefence;
 
-    public Pokemon(String name, String type, int maxHealth, int maxMana) {
+    public Pokemon(String name, ElementType type, int maxHealth, int maxMana) {
         this.name = name;
         this.type = type;
         this.maxMana = maxMana;
@@ -27,7 +27,7 @@ public abstract class Pokemon {
         currentHealth = maxHealth;
         currentMana = maxMana;
 
-        addAction(new NormalAttack());
+        addAction(new Attack("Base Attack", ElementType.NORMAL, 0, 3));
         addAction(new NormalDefence());
     }
 
@@ -35,7 +35,7 @@ public abstract class Pokemon {
         return name;
     }
 
-    public String getType() {
+    public ElementType getType() {
         return type;
     }
 

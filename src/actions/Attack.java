@@ -1,14 +1,27 @@
 package actions;
 
-import pokemon.Pokemon;
+import pokemons.Pokemon;
+import pokemons.ElementType;
 
-public abstract class Attack implements Action{
+public class Attack implements Action{
+    private final String name;
+    private final ElementType type;
     private final int manaCost;
     private final int damage;
 
-    public Attack(int manaCost, int damage) {
+    public Attack(String name, ElementType type, int manaCost, int damage) {
+        this.name = name;
+        this.type = type;
         this.manaCost = manaCost;
         this.damage = damage;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public ElementType getType() {
+        return type;
     }
 
     public int getDamage() {
@@ -17,7 +30,7 @@ public abstract class Attack implements Action{
 
     @Override
     public String getDescription(){
-        return "(damage " + getDamage() + " HP, " + getManaCost() + " mana)";
+        return type + " attack " + name + " (damage " + getDamage() + " HP, " + getManaCost() + " mana)";
     }
 
     @Override

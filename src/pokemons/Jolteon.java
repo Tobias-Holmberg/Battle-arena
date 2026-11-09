@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Jolteon extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Jolteon extends Pokemon {
     private static final int MAX_HEALTH = 110;
     private static final int MAX_MANA = 25;
 
-    public Jolteon(int currentHealth, int currentMana) {
-        super(JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Jolteon() {
+        super(JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.THUNDER_SHOCK);
-        addAttack(AttackList.THUNDER_FANG);
-        addAttack(AttackList.THUNDER);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.THUNDER_SHOCK);
+        addAction(AttackList.THUNDER_FANG);
+        addAction(AttackList.THUNDER);
     }
 }
 /*

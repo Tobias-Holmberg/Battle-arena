@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Vaporeon extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Vaporeon extends Pokemon {
     private static final int MAX_HEALTH = 130;
     private static final int MAX_MANA = 25;
 
-    public Vaporeon(int currentHealth, int currentMana) {
-        super(VAPOREON, ElementType.WATER, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Vaporeon() {
+        super(VAPOREON, ElementType.WATER, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.WATER_GUN);
-        addAttack(AttackList.BITE);
-        addAttack(AttackList.AQUA_TAIL);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.WATER_GUN);
+        addAction(AttackList.BITE);
+        addAction(AttackList.AQUA_TAIL);
     }
 
     /*

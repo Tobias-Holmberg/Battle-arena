@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Umbreon extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Umbreon extends Pokemon {
     private static final int MAX_HEALTH = 140;
     private static final int MAX_MANA = 25;
 
-    public Umbreon(int currentHealth, int currentMana) {
-        super(UMBREON, ElementType.DARK, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Umbreon() {
+        super(UMBREON, ElementType.DARK, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.QUICK_ATTACK);
-        addAttack(AttackList.PURSUIT);
-        addAttack(AttackList.BITE);
-        addAttack(AttackList.DARK_PULSE);
+        addAction(AttackList.QUICK_ATTACK);
+        addAction(AttackList.PURSUIT);
+        addAction(AttackList.BITE);
+        addAction(AttackList.DARK_PULSE);
     }
 }
 

@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Bulbasaur extends Pokemon {
     private static final String BULBASAUR = "Bulbasaur";
@@ -7,13 +7,13 @@ public class Bulbasaur extends Pokemon {
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Bulbasaur(int currentHealth, int currentMana) {
-        super(BULBASAUR, ElementType.GRASS, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Bulbasaur() {
+        super(BULBASAUR, ElementType.GRASS, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.TACKLE);
-        addAttack(AttackList.RAZOR_LEAF);
-        addAttack(AttackList.POISON_POWDER);
-        addAttack(AttackList.MEGA_DRAIN);
+        addAction(AttackList.TACKLE);
+        addAction(AttackList.RAZOR_LEAF);
+        addAction(AttackList.POISON_POWDER);
+        addAction(AttackList.MEGA_DRAIN);
     }
 }
     /*

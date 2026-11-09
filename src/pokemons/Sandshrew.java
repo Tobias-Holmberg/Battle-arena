@@ -1,5 +1,5 @@
-package Pokemons;
-import Attacks.AttackList;
+package pokemons;
+import actions.AttackList;
 
 public class Sandshrew extends Pokemon {
 
@@ -7,13 +7,13 @@ public class Sandshrew extends Pokemon {
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Sandshrew(int currentHealth, int currentMana) {
-        super(SANDSHREW, ElementType.GROUND, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Sandshrew() {
+        super(SANDSHREW, ElementType.GROUND, MAX_HEALTH, MAX_MANA);
 
-        addAttack(AttackList.SCRATCH);
-        addAttack(AttackList.SAND_ATTACK);
-        addAttack(AttackList.ROLLOUT);
-        addAttack(AttackList.EARTHQUAKE);
+        addAction(AttackList.SCRATCH);
+        addAction(AttackList.SAND_ATTACK);
+        addAction(AttackList.ROLLOUT);
+        addAction(AttackList.EARTHQUAKE);
     }
 }
 /*
