@@ -3,12 +3,11 @@ import attacks.AttackList;
 
 public class Umbreon extends Pokemon {
 
-    private static final String UMBREON = "Umbreon";
-    private static final int MAX_HEALTH = 140;
-    private static final int MAX_MANA = 25;
 
-    public Umbreon(int currentHealth, int currentMana) {
-        super(UMBREON, ElementType.DARK, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    private static final int MAX_HEALTH = 140;
+
+    public Umbreon() {
+        super(PokemonSpecies.UMBREON, ElementType.DARK, MAX_HEALTH);
 
         addAttack(AttackList.QUICK_ATTACK);
         addAttack(AttackList.PURSUIT);
@@ -19,10 +18,14 @@ public class Umbreon extends Pokemon {
 
 /*
 
-        HP: 140 (basstat)
+        HP: 140
         Mana: 25
         DARK
-        Super effective mot: Fire, Ground, Rock
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Psychic, Ghost                     (2x dmg)
+        Less effective mot: Fighting, Dark                      (50% mindre dmg)
+        No effective mot: Ingen                                 (0 dmg)
 
         Quick Attack
         Damage: 10

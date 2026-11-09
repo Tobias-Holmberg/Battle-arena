@@ -11,7 +11,7 @@ public class Pokemon {
     private ElementType type;
 
     private final int MaxHealth;
-    private final int MaxMana;
+    private final int MaxMana = 25;
 
     private int CurrentHealth;
     private int CurrentMana;
@@ -20,13 +20,13 @@ public class Pokemon {
 
     //----------------------------------------------------------------------------------
 
-    public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
+    public Pokemon(PokemonSpecies name, ElementType type, int maxHealth) {
         this.name = name;
         this.type = type;
-        MaxHealth = maxHealth;
-        MaxMana = maxMana;
-        CurrentHealth = maxHealth;
-        CurrentMana = MaxMana;
+
+        this.MaxHealth = maxHealth;
+        this.CurrentHealth = maxHealth;
+        this.CurrentMana = MaxMana;
     }
 
     //----------------------------------------------------------------------------------

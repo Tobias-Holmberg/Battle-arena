@@ -1,14 +1,11 @@
 package pokemons;
 import attacks.AttackList;
-import static pokemons.ElementType.FIRE;
-import static pokemons.PokemonSpecies.CHARMANDER;
 
 public class Charmander extends Pokemon {
     private static final int MAX_HEALTH = 105;
-    private static final int MAX_MANA = 25;
 
     public Charmander() {
-        super(CHARMANDER, FIRE, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.CHARMANDER, ElementType.FIRE, MAX_HEALTH);
 
         addAttack(AttackList.SCRATCH);
         addAttack(AttackList.EMBER);
@@ -16,11 +13,15 @@ public class Charmander extends Pokemon {
         addAttack(AttackList.FLAMETHROWER);
     }
 }
-    /*
-        HP: 105 (basstat)
+/*
+        HP: 105
         Mana: 25
         Fire
-        Super effective mot: Grass
+
+        Even effective mot: De andra typer                       (Normal dmg)
+        Super effective mot: Grass, Ice, Bug, Steel              (2x dag)
+        Less effective mot: Fire, Water, Rock, Dragon            (50% mindre dmg)
+        No effective mot: Ingen                                  (0 dmg)
 
         Scratch
         Damage: 10

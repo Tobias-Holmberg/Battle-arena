@@ -1,9 +1,9 @@
 package pokemons;
 
 public enum PokemonSpecies {
+
     ARTICUNO("Articuno"),           //Ice
     BULBASAUR ("Bulbasaur"),        //Grass
-    CATERPIE("Caterpie"),           //Bug
     CHARMANDER("Charmander"),       //Fire
     CUBONE("Cubone"),               //Ground
     DRATINI("Dratini"),             //Dragon
@@ -15,6 +15,7 @@ public enum PokemonSpecies {
     JOLTEON("Jolteon"),             //Electric
     MACHAMP("Machamp"),             //Fighter
     MEW ("Mew"),                    //Psychic
+    PINSIR("Pinsir"),               //Bug
     SANDSHREW("Sandshrew"),         //Ground
     SQUIRTLE("Squirtle"),           //Water
     UMBREON("Umbreon"),             //Dark

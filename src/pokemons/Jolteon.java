@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Jolteon extends Pokemon {
 
-    private static final String JOLTEON = "Jolteon";
     private static final int MAX_HEALTH = 110;
-    private static final int MAX_MANA = 25;
 
-    public Jolteon(int currentHealth, int currentMana) {
-        super(JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Jolteon() {
+        super(PokemonSpecies.JOLTEON, ElementType.ELECTRIC, MAX_HEALTH);
 
         addAttack(AttackList.QUICK_ATTACK);
         addAttack(AttackList.THUNDER_SHOCK);
@@ -17,10 +15,14 @@ public class Jolteon extends Pokemon {
     }
 }
 /*
-        HP: 110 (basstat)
+        HP: 110
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Electric
+
+        Even effective mot: De andra typer                       (Normal dmg)
+        Super effective mot: Water, Flying                       (2x dmg)
+        Less effective mot: Electric, Grass, Dragon              (50% mindre dmg)
+        No effective mot: Ground                                 (0 dmg)
 
         Quick Attack
         Damage: 10

@@ -1,14 +1,11 @@
 package pokemons;
 import attacks.AttackList;
-import static pokemons.PokemonSpecies.CUBONE;
-import static pokemons.ElementType.GROUND;
 
 public class Cubone extends Pokemon {
     private static final int MAX_HEALTH = 120;
-    private static final int MAX_MANA = 25;
 
     public Cubone() {
-        super(CUBONE, GROUND, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.CUBONE, ElementType.GROUND, MAX_HEALTH);
 
         addAttack(AttackList.BONE_CLUB);
         addAttack(AttackList.HEADBUTT);
@@ -16,12 +13,15 @@ public class Cubone extends Pokemon {
         addAttack(AttackList.EARTHQUAKE);
     }
 }
-
 /*
-        HP: 120 (basstat)
+        HP: 120
         Mana: 25
         Ground
-        Super effective mot: Non
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Grass, Ground, Flying, Dragon      (2x dmg)
+        Less effective mot: Fire, Water, Steel                  (50% mindre dmg)
+        No effective mot: Flying                                (0 dmg)
 
         Bone Club
         Damage: 10

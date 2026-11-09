@@ -1,14 +1,15 @@
-import java.util.Scanner;
+import pokemons.ElementType;
+import pokemons.Pinsir;
+import pokemons.Pokemon;
+import pokemons.PokemonSpecies;
+
 public class Ui {
 
-    static Scanner userInput = new Scanner(System.in);
-
-//-----------------------------------------------------------------------------------------------
-
+    //  Main Meny
     public static void mainMenyUiInfo() {
         System.out.println("⚔️ Welcome, Trainer, to the Battle Arena! ⚔️\n");
-        System.out.println("1. Create and register your own Pokémon");
-        System.out.println("2. Select a Pokémon to fight with");
+        System.out.println("1. Select a Pokémon to fight with");
+        System.out.println("2. Create and register your own Pokémon");
         System.out.println("3. Find a Pokémon to battle");
         System.out.println("4. Heal all your Pokémon");
         System.out.println("5. Exit the game");
@@ -16,11 +17,11 @@ public class Ui {
     }
     public static void mainMenyUi() {
         mainMenyUiInfo();
-        int input = userInput.nextInt();
+        int input = InputHelper.checkNumInput();
         switch(input){
-            case 1->{registerPokemonUi();} //  Don't accept number as string to Reg
-            case 2->{} // Choice existing Pokemon searchPokemon();
-            case 3->{} //Play  //findPokemond();
+            case 1->{choosePokemon();}       // Choice existing Pokemon searchPokemon();
+            case 2->{}                       //  Don't accept number as string to Reg
+            case 3->{System.out.println("3");} //Play  //findPokemond();
             case 4->{} //Heal  //Heals()
             case 5->{} //Exit  //exit();
             default -> {} //Error msg
@@ -28,37 +29,34 @@ public class Ui {
     }
 //-----------------------------------------------------------------------------------------------
 
-    // Options 2
-    public static void PokemonsInfo() {
-        System.out.println("1. Fire ");
-        System.out.println("2. Grass");
-        System.out.println("3. Water");
-        System.out.println("4. ");
-        System.out.println("5. Exit the game");
+    // Options 1
+    public static void choosePokemonInfo() {
         System.out.print("\nEnter your choice: ");
     }
 
-    public static void switchtype() {
+    public static void choosePokemon() {
 
-        String input = userInput.nextLine();// ändra sen
-        switch (input) { // Type Enum
-            case "Bug" -> {}
-            case "Dark" -> {}
-            case "Dragon" -> {}
-            case "Electric" -> {}
-            case "Fighting" -> {}
-            case "Fire" -> {}
-            case "Flying" -> {}
-            case "Ghost" -> {}
-            case "Grass" -> {}
-            case "Ground" -> {}
-            case "Ice" -> {}
-            case "Normal" -> {}
-            case "Poison" -> {}
-            case "Psychic" -> {}
-            case "Rock" -> {}
-            case "Steel" -> {}
-            case "Water" -> { }// Skpar objekt Vaporeon
+        choosePokemonInfo();
+        ElementType type = InputHelper.checkElementType();
+
+        switch (type) {
+            case BUG -> {System.out.println("Bug test");}
+            case DARK -> {}
+            case DRAGON -> {}
+            case ELECTRIC -> {}
+            case FIGHTING -> {}
+            case FIRE -> {}
+            case FLYING -> {}
+            case GHOST -> {}
+            case GRASS -> {}
+            case GROUND -> {}
+            case ICE -> {}
+            case NORMAL -> {}
+            case POISON -> {}
+            case PSYCHIC -> {}
+            case ROCK -> {}
+            case STEEL -> {}
+            case WATER -> {}
             default -> {}
         }
     }
@@ -69,18 +67,7 @@ public class Ui {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+/*
 
 //-----------------------------------------------------------------------------------------------
 
@@ -179,5 +166,7 @@ public class Ui {
             default -> {}
         }
     }
+
+ */
 
 }

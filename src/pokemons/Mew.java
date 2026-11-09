@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Mew extends Pokemon {
 
-    private static final String MEW = "Mew";
     private static final int MAX_HEALTH = 135;
-    private static final int MAX_MANA = 25;
 
-    public Mew(int currentHealth, int currentMana) {
-        super(MEW, ElementType.PSYCHIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Mew() {
+        super(PokemonSpecies.MEW, ElementType.PSYCHIC, MAX_HEALTH);
 
         addAttack(AttackList.POUND);
         addAttack(AttackList.CONFUSION);
@@ -17,10 +15,14 @@ public class Mew extends Pokemon {
     }
 }
 /*
-        HP: 135 (basstat)
+        HP: 135
         Mana: 25
         Water
-        Super effective mot: Fire, Ground, Rock
+
+        Even effective mot: De andra typer                  (Normal dmg)
+        Super effective mot: Fighting, Poison               (2x dmg)
+        Less effective mot: Psychic, Steel                  (50% mindre dmg)
+        No effective mot: Dark                              (0 dmg)
 
         Pound
         Damage: 10

@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Espeon extends Pokemon {
 
-    private static final String EPSEON = "Espeon";
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
 
-    public Espeon(int currentHealth, int currentMana) {
-        super(EPSEON, ElementType.PSYCHIC, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Espeon() {
+        super(PokemonSpecies.EPSEON, ElementType.PSYCHIC, MAX_HEALTH);
 
         addAttack(AttackList.QUICK_ATTACK);
         addAttack(AttackList.CONFUSION);
@@ -17,10 +15,14 @@ public class Espeon extends Pokemon {
     }
 }
 /*
-        HP: 115 (basstat)
+        HP: 115
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Psychic
+
+        Even effective mot: De andra typer                  (Normal dmg)
+        Super effective mot: Fighting, Poison               (2x dmg)
+        Less effective mot: Psychic, Steel                  (50% mindre dmg)
+        No effective mot: Dark                              (0 dmg)
 
         Quick Attack
         Damage: 10

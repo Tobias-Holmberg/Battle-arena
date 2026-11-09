@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Eevee extends Pokemon {
 
-    private static final String EEVEE = "Eevee";
     private static final int MAX_HEALTH = 110;
-    private static final int MAX_MANA = 25;
 
-    public Eevee(int currentHealth, int currentMana) {
-        super(EEVEE, ElementType.NORMAL, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Eevee() {
+        super(PokemonSpecies.EEVEE, ElementType.NORMAL, MAX_HEALTH);
 
         addAttack(AttackList.TACKLE);
         addAttack(AttackList.QUICK_ATTACK);
@@ -16,12 +14,15 @@ public class Eevee extends Pokemon {
         addAttack(AttackList.SWIFT);
     }
 }
-
 /*
-        HP: 110 (basstat)
+        HP: 110
         Mana: 25
         Normal
-        Super effective mot: Non
+
+        Even effective mot: ingen (Normal dmg)
+        Super effective mot: ingen
+        Less effective mot: Rock, Steel (50% mindre dmg)
+        No effective mot: Ghost
 
         Tackle
         Damage: 10

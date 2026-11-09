@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Vaporeon extends Pokemon {
 
-    private static final String VAPOREON = "Vaporeon";
     private static final int MAX_HEALTH = 130;
-    private static final int MAX_MANA = 25;
 
-    public Vaporeon(int currentHealth, int currentMana) {
-        super(VAPOREON, ElementType.WATER, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Vaporeon() {
+        super(PokemonSpecies.VAPOREON, ElementType.WATER, MAX_HEALTH);
 
         addAttack(AttackList.QUICK_ATTACK);
         addAttack(AttackList.WATER_GUN);
@@ -17,9 +15,14 @@ public class Vaporeon extends Pokemon {
     }
 
     /*
-    HP: 130 (basstat)
-    Water
-    Super effective mot: Fire, Ground, Rock
+        HP: 130
+        Mana: 25
+        Water
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Fire, Ground Rock                  (2x dmg)
+        Less effective mot: Water, Grass, Dragon                (50% mindre dmg)
+        No effective mot: Ingen                                 (0 dmg)
 
         Quick Attack ✅
         Damage: 10

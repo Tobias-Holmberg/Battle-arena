@@ -3,12 +3,10 @@ import attacks.AttackList;
 
 public class Sandshrew extends Pokemon {
 
-    private static final String SANDSHREW = "Sandshrew";
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
 
-    public Sandshrew(int currentHealth, int currentMana) {
-        super(SANDSHREW, ElementType.GROUND, MAX_HEALTH, currentHealth, MAX_MANA, currentMana);
+    public Sandshrew() {
+        super(PokemonSpecies.SANDSHREW, ElementType.GROUND, MAX_HEALTH);
 
         addAttack(AttackList.SCRATCH);
         addAttack(AttackList.SAND_ATTACK); // Gör om
@@ -17,10 +15,14 @@ public class Sandshrew extends Pokemon {
     }
 }
 /*
-        HP: 115 (basstat)
+        HP: 115
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Ground
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Grass, Ground, Flying, Dragon      (2x dmg)
+        Less effective mot: Fire, Water, Steel                  (50% mindre dmg)
+        No effective mot: Flying                                (0 dmg)
 
         Scratch
         Damage: 10

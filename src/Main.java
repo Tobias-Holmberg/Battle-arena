@@ -5,7 +5,11 @@ public class Main {
     public static void main(String[] args) {
 
 
-        Vaporeon vaporeon = new Vaporeon(12,12);
+        Ui.mainMenyUi();
+
+
+        /*
+        Vaporeon vaporeon = new Vaporeon();
 
         System.out.println(vaporeon.getName() + " " + vaporeon.getType());
 
@@ -13,8 +17,8 @@ public class Main {
             System.out.println(attacks.getName() + " " + attacks.getType());
         }
 
-        //Ui.mainMenyUi();
 
+         */
 
 
 
@@ -68,10 +72,7 @@ public class Main {
 
         ------------------------
 
-        Attacks.Attacks
-        asdasd
-        asdasd
-        asdasd
+        Attacks.Attack
 
         ------------------------
 
@@ -86,7 +87,5 @@ public class Main {
 
         ------------------------
         */
-
-
     }
 }
