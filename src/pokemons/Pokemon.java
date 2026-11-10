@@ -1,8 +1,6 @@
 package pokemons;
 
-import actions.Action;
-import actions.Attack;
-import actions.Defence;
+import actions.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +26,9 @@ public abstract class Pokemon {
 
         addAction(new Attack("Base Attack", ElementType.NORMAL, 0, 3));
         addAction(new Defence("Base Defence", ElementType.NORMAL, 0, 1.1));
+        addAction(new Heal(HealPortionType.SMALL));
+        addAction(new Heal(HealPortionType.MEDIUM));
+        addAction(new Heal(HealPortionType.LARGE));
     }
 
     public String getName() {
@@ -94,5 +95,15 @@ public abstract class Pokemon {
         return "Pokemon " + getName() + " ("
                 + getCurrentHealth() + " HP, "
                 + getCurrentMana() + " mana)";
+    }
+
+    public void addHP(int hp) {
+       if (hp < 0) {
+            throw new IllegalArgumentException("Negative portion is not allowed");
+        }
+        //pokemon.addHP(-20);
+
+        currentHealth += hp;
+        currentHealth = Math.min(maxHealth, currentHealth);
     }
 }
