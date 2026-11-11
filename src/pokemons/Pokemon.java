@@ -106,4 +106,8 @@ public abstract class Pokemon {
         currentHealth += hp;
         currentHealth = Math.min(maxHealth, currentHealth);
     }
+
+    public boolean isAlive(){
+        return currentHealth > 0;
+    }
 }
