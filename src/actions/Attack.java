@@ -39,6 +39,17 @@ public class Attack implements Action{
     }
 
     @Override
+    public ActionType getActionType() {
+        return ActionType.ATTACK;
+    }
+
+    @Override
+    public boolean execute(Pokemon player) {
+        System.out.println("This action requires a target");
+        return false;
+    }
+
+    @Override
     public boolean execute(Pokemon player, Pokemon target) {
         if (!player.spendMana(getManaCost())) {
             System.out.println("Insufficient mana.");

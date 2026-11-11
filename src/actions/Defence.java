@@ -37,7 +37,17 @@ public class Defence implements Action{
     }
 
     @Override
-    public boolean execute (Pokemon player, Pokemon target){
+    public ActionType getActionType() {
+        return ActionType.DEFENCE;
+    }
+
+    @Override
+    public boolean execute(Pokemon player, Pokemon target) {
+        return execute (player);
+    }
+
+    @Override
+    public boolean execute (Pokemon player){
         if (!player.spendMana(getManaCost())) {
             System.out.println("Insufficient mana.");
             return false;

@@ -1,7 +1,7 @@
 package test;
 
 import actions.Heal;
-import actions.HealPortionType;
+import actions.HealPotionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pokemons.Bulbasaur;
@@ -12,25 +12,25 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class HealTest {
     private Heal heal;
-    private HealPortionType portion;
+    private HealPotionType potion;
     private Pokemon player;
     private Pokemon enemy;
 
     @BeforeEach
     void setUp(){
-        portion = HealPortionType.LARGE;
-        heal = new Heal(portion);
+        potion = HealPotionType.LARGE;
+        heal = new Heal(potion);
         player = new Bulbasaur();
         enemy = new Charmander();
     }
 
     @Test
-    void healShouldAlwaysAddHPbyPortion(){
+    void healShouldAlwaysAddHPbyPotion(){
         player.takeDamage(player.getCurrentHealth());
         int hpBefore = player.getCurrentHealth();
         heal.execute(player, enemy);
 
-        assertEquals(hpBefore + portion.getPortionVolume(), player.getCurrentHealth());
+        assertEquals(hpBefore + potion.getPotionVolume(), player.getCurrentHealth());
     }
 
     @Test
@@ -40,7 +40,7 @@ public class HealTest {
     }
 
     @Test
-    void checkThatPokemonCannotHealHimselfIfInsufficientMana(){
+    void checkThatPokemonCannotHealItselfIfInsufficientMana(){
         player.spendMana(player.getMaxMana());
         assertFalse(heal.execute(player, enemy));
     }

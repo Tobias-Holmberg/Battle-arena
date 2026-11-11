@@ -26,9 +26,9 @@ public abstract class Pokemon {
 
         addAction(new Attack("Base Attack", ElementType.NORMAL, 0, 3));
         addAction(new Defence("Base Defence", ElementType.NORMAL, 0, 1.1));
-        addAction(new Heal(HealPortionType.SMALL));
-        addAction(new Heal(HealPortionType.MEDIUM));
-        addAction(new Heal(HealPortionType.LARGE));
+        addAction(new Heal(HealPotionType.SMALL));
+        addAction(new Heal(HealPotionType.MEDIUM));
+        addAction(new Heal(HealPotionType.LARGE));
     }
 
     public String getName() {
