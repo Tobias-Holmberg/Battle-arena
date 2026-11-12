@@ -4,29 +4,39 @@ import pokemons.Pokemon;
 
 public class Heal implements Action{
 
-    private HealPortionType portion;
+    private final HealPotionType potion;
 
-    public Heal(HealPortionType portion) {
-        this.portion = portion;
+    public Heal(HealPotionType potion) {
+        this.potion = potion;
     }
 
     @Override
     public String getDescription() {
-        return "Heal portion " + portion.toString() + " (" + getManaCost() + "mana)";
+        return "Heal potion " + potion.toString() + " (" + getManaCost() + " mana)";
     }
 
     @Override
     public int getManaCost() {
-        return portion.getManaCost();
+        return potion.getManaCost();
     }
 
+    @Override
+    public ActionType getActionType() {
+        return ActionType.HEAL;
+    }
+
+    @Override
     public boolean execute(Pokemon player, Pokemon enemy) {
+        return execute(player);
+    }
+
+    public boolean execute(Pokemon player) {
         if (!player.spendMana(getManaCost())) {
             System.out.println("Insufficient mana.");
             return false;
         }
-        player.addHP(portion.getPortionVolume());
-        System.out.println("Pokemon " + player.getName() + " heals himself med portion " + portion);
+        player.addHP(potion.getPotionVolume());
+        System.out.println("Pokemon " + player.getName() + " heals itself with a " + potion + " potion.");
         return true;
     }
 }
