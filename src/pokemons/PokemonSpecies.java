@@ -11,12 +11,12 @@ public enum PokemonSpecies {
     EEVEE (ElementType.NORMAL, Eevee::new),                //Normal
     EPSEON(ElementType.PSYCHIC, Espeon::new),               //Psychic
     FLAREON(ElementType.FIRE, Flareon::new),             //Fire
-    GENGAR(ElementType.GHOST),               //Ghost
-    GEODUDE(ElementType.ROCK),             //Rock
+    GENGAR(ElementType.GHOST, Gengar::new),               //Ghost
+    GEODUDE(ElementType.ROCK, Geodude::new),             //Rock
     JOLTEON(ElementType.ELECTRIC, Jolteon::new),             //Electric
-    MACHAMP(ElementType.FIGHTING),             //Fighter
+    MACHAMP(ElementType.FIGHTING, Machamp::new),             //Fighter
     MEW (ElementType.PSYCHIC, Mew::new),                    //Psychic
-    PINSIR(ElementType.BUG),               //Bug
+    PINSIR(ElementType.BUG, Pinsir::new),               //Bug
     SANDSHREW(ElementType.GROUND, Sandshrew::new),         //Ground
     SQUIRTLE(ElementType.WATER, Squirtle::new),           //Water
     UMBREON(ElementType.DARK, Umbreon::new),             //Dark
