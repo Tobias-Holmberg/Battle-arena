@@ -36,7 +36,7 @@ public class AttackList {
 
 
     //GROUND ATTACKS
-    public static final Attack SAND_ATTACK = new Attack("Sand Attack", ElementType.GROUND, 0, 5);
+    public static final Attack SAND_ATTACK = new Attack("Sand Attack", ElementType.GROUND, 12, 5);
     public static final Attack EARTHQUAKE = new Attack("Earthquake", ElementType.GROUND, 25, 10);
     public static final Attack BONE_CLUB = new Attack("Bone Club", ElementType.GROUND, 10, 3);
     public static final Attack BONEMERANG = new Attack("Bonemerang", ElementType.GROUND, 18, 7);
@@ -53,7 +53,7 @@ public class AttackList {
     public static final Attack HEADBUTT = new Attack("Headbutt", ElementType.NORMAL, 15, 5);
 
     //POISON ATTACKS
-    public static final Attack POISON_POWDER = new Attack("Poison Powder", ElementType.POISON, 0, 5);
+    public static final Attack POISON_POWDER = new Attack("Poison Powder", ElementType.POISON, 12, 5);
 
     //PSYCHIC ATTACKS
     public static final Attack CONFUSION = new Attack("Confusion", ElementType.PSYCHIC, 15, 5);

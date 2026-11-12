@@ -24,7 +24,7 @@ public abstract class Pokemon {
         currentHealth = maxHealth;
         currentMana = maxMana;
 
-        addAction(new Attack("Base Attack", ElementType.NORMAL, 0, 3));
+        addAction(new Attack("Base Attack", ElementType.NORMAL, 3, 0));
         addAction(new Defence("Base Defence", ElementType.NORMAL, 0, 1.1));
         addAction(new Heal(HealPotionType.SMALL));
         addAction(new Heal(HealPotionType.MEDIUM));

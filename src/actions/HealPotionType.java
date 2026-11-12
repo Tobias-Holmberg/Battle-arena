@@ -1,9 +1,9 @@
 package actions;
 
 public enum HealPotionType {
-    SMALL(10, 5),
-    MEDIUM(25, 10),
-    LARGE(50, 20);
+    SMALL(5, 3),
+    MEDIUM(10, 5),
+    LARGE(20, 8);
 
     private final int potionVolume;
     private final int manaCost;

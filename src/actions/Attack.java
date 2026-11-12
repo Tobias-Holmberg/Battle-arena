@@ -9,7 +9,7 @@ public class Attack implements Action{
     private final int manaCost;
     private final int damage;
 
-    public Attack(String name, ElementType type, int manaCost, int damage) {
+    public Attack(String name, ElementType type, int damage, int manaCost) {
         this.name = name;
         this.type = type;
         this.manaCost = manaCost;
