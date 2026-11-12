@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Squirtle extends Pokemon {
 
-    private static final String SQUIRTLE = "Squirtle";
     private static final int MAX_HEALTH = 120;
     private static final int MAX_MANA = 25;
 
     public Squirtle() {
-        super(SQUIRTLE, ElementType.WATER, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.SQUIRTLE, ElementType.WATER, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.TACKLE);
         addAction(AttackList.WATER_GUN);

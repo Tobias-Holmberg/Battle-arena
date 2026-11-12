@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Flareon extends Pokemon {
 
-    private static final String FLAREON = "Flareon";
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
     public Flareon() {
-        super(FLAREON, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.FLAREON, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.EMBER);

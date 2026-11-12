@@ -4,12 +4,11 @@ import actions.DefenceList;
 
 public class Espeon extends Pokemon {
 
-    private static final String EPSEON = "Espeon";
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
-    public Espeon(int currentHealth, int currentMana) {
-        super(EPSEON, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
+    public Espeon() {
+        super(PokemonSpecies.EPSEON, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.CONFUSION);

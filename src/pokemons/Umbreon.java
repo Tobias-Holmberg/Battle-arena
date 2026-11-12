@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Umbreon extends Pokemon {
 
-    private static final String UMBREON = "Umbreon";
     private static final int MAX_HEALTH = 140;
     private static final int MAX_MANA = 25;
 
     public Umbreon() {
-        super(UMBREON, ElementType.DARK, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.UMBREON, ElementType.DARK, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.PURSUIT);

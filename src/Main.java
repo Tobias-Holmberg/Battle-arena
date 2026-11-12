@@ -4,16 +4,7 @@ import pokemons.Vaporeon;
 public class Main {
     public static void main(String[] args) {
 
-
-        Vaporeon vaporeon = new Vaporeon();
-
-        System.out.println(vaporeon.getName() + " " + vaporeon.getType());
-
-        for (Action attack : vaporeon.getActions()) {
-            System.out.println(attack.getDescription());
-        }
-
-        //Ui.mainMenyUi();
+        Ui.mainMenyUi();
 
 
 

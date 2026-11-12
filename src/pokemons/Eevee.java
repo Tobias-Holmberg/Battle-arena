@@ -4,12 +4,11 @@ import actions.DefenceList;
 
 public class Eevee extends Pokemon {
 
-    private static final String EEVEE = "Eevee";
     private static final int MAX_HEALTH = 110;
     private static final int MAX_MANA = 25;
 
     public Eevee() {
-        super(EEVEE, ElementType.NORMAL, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.EEVEE, ElementType.NORMAL, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.TACKLE);
         addAction(AttackList.QUICK_ATTACK);
