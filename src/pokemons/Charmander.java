@@ -3,13 +3,11 @@ import actions.AttackList;
 import actions.DefenceList;
 
 public class Charmander extends Pokemon {
-
-    private static final String CHARMANDER = "Charmander";
     private static final int MAX_HEALTH = 105;
     private static final int MAX_MANA = 25;
 
     public Charmander() {
-        super(CHARMANDER, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.CHARMANDER, ElementType.FIRE, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.SCRATCH);
         addAction(AttackList.EMBER);

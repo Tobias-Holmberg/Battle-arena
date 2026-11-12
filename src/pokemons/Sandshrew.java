@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Sandshrew extends Pokemon {
 
-    private static final String SANDSHREW = "Sandshrew";
     private static final int MAX_HEALTH = 115;
     private static final int MAX_MANA = 25;
 
     public Sandshrew() {
-        super(SANDSHREW, ElementType.GROUND, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.SANDSHREW, ElementType.GROUND, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.SCRATCH);
         addAction(AttackList.SAND_ATTACK);

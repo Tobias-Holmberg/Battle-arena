@@ -7,7 +7,7 @@ import java.util.List;
 
 public abstract class Pokemon {
 
-    private final String name;
+    private final PokemonSpecies name;
     private final ElementType type;
     private final int maxHealth;
     private int currentHealth;
@@ -16,7 +16,7 @@ public abstract class Pokemon {
     private final List<Action> actions = new ArrayList<>();
     private Defence activeDefence;
 
-    public Pokemon(String name, ElementType type, int maxHealth, int maxMana) {
+    public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
         this.name = name;
         this.type = type;
         this.maxMana = maxMana;
@@ -31,7 +31,7 @@ public abstract class Pokemon {
         addAction(new Heal(HealPotionType.LARGE));
     }
 
-    public String getName() {
+    public PokemonSpecies getName() {
         return name;
     }
 

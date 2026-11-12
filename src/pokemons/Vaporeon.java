@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Vaporeon extends Pokemon {
 
-    private static final String VAPOREON = "Vaporeon";
     private static final int MAX_HEALTH = 130;
     private static final int MAX_MANA = 25;
 
     public Vaporeon() {
-        super(VAPOREON, ElementType.WATER, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.VAPOREON, ElementType.WATER, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.WATER_GUN);

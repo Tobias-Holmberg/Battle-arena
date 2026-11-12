@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Mew extends Pokemon {
 
-    private static final String MEW = "Mew";
     private static final int MAX_HEALTH = 135;
     private static final int MAX_MANA = 25;
 
     public Mew() {
-        super(MEW, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.MEW, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.POUND);
         addAction(AttackList.CONFUSION);

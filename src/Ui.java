@@ -1,3 +1,9 @@
+import pokemons.ElementType;
+import pokemons.Pokemon;
+import pokemons.PokemonSpecies;
+
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 public class Ui {
 
@@ -7,24 +13,61 @@ public class Ui {
 
     public static void mainMenyUiInfo() {
         System.out.println("⚔️ Welcome, Trainer, to the Battle Arena! ⚔️\n");
-        System.out.println("1. Create and register your own Pokémon");
+        //System.out.println("1. Create and register your own Pokémon");
         System.out.println("2. Select a Pokémon to fight with");
         System.out.println("3. Find a Pokémon to battle");
         System.out.println("4. Heal all your Pokémon");
         System.out.println("5. Exit the game");
-        System.out.print("\nEnter your choice: ");
+        //System.out.print("\nEnter your choice: ");
     }
     public static void mainMenyUi() {
         mainMenyUiInfo();
-        int input = userInput.nextInt();
+        int input = validator.InputHelper.readIntInInterval("\nEnter your choice: ", 1, 5);
         switch(input){
             case 1->{registerPokemonUi();} //  Don't accept number as string to Reg
-            case 2->{} // Choice existing Pokemon searchPokemon();
+            case 2->{choosePokemon();} // Choice existing Pokemon searchPokemon();
             case 3->{} //Play  //findPokemond();
             case 4->{} //Heal  //Heals()
             case 5->{} //Exit  //exit();
             default -> {} //Error msg
         }
+    }
+
+    private static Pokemon choosePokemon() {
+        System.out.println("Choose pokemon type:");
+        for (ElementType elementType : ElementType.values()) {
+            System.out.println(elementType);
+        }
+        ElementType pokemonType;
+
+        while (true) {
+            System.out.print("Your choice: ");
+            String input = userInput.nextLine().trim().toUpperCase();
+            try {
+                pokemonType = Enum.valueOf(ElementType.class, input);
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Unknown type, try again.");
+            }
+        }
+
+        ElementType finalPokemonType = pokemonType;
+        List<PokemonSpecies> pokemonsList = Arrays.stream(PokemonSpecies.values())
+                .filter(pokemonSpecies -> pokemonSpecies.getType() == finalPokemonType)
+                .toList();
+        if (pokemonsList.size() == 1) {
+            Pokemon userPokemon = pokemonsList.get(0).create();
+            System.out.println(userPokemon);
+            return userPokemon;
+        }
+        for (int i = 0; i < pokemonsList.size(); i++) {
+            System.out.println((i + 1) + ". " + pokemonsList.get(i));
+        }
+
+        int index = validator.InputHelper.readIntInInterval("Choice: ",0,pokemonsList.size());
+        Pokemon userPokemon = pokemonsList.get(index-1).create();
+        System.out.println(userPokemon);
+        return userPokemon;
     }
 //-----------------------------------------------------------------------------------------------
 

@@ -3,12 +3,11 @@ import actions.AttackList;
 
 public class Jolteon extends Pokemon {
 
-    private static final String JOLTEON = "Jolteon";
     private static final int MAX_HEALTH = 110;
     private static final int MAX_MANA = 25;
 
     public Jolteon() {
-        super(JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.THUNDER_SHOCK);
