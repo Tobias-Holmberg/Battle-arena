@@ -16,7 +16,7 @@ public class Ui {
         //System.out.println("1. Create and register your own Pokémon");
         System.out.println("2. Select a Pokémon to fight with");
         System.out.println("3. Find a Pokémon to battle");
-        System.out.println("4. Heal all your Pokémon");
+        //System.out.println("4. Heal all your Pokémon");
         System.out.println("5. Exit the game");
         //System.out.print("\nEnter your choice: ");
     }
@@ -24,7 +24,7 @@ public class Ui {
         mainMenyUiInfo();
         int input = validator.InputHelper.readIntInInterval("\nEnter your choice: ", 1, 5);
         switch(input){
-            case 1->{registerPokemonUi();} //  Don't accept number as string to Reg
+            case 1->{}
             case 2->{choosePokemon();} // Choice existing Pokemon searchPokemon();
             case 3->{} //Play  //findPokemond();
             case 4->{} //Heal  //Heals()
@@ -69,6 +69,18 @@ public class Ui {
         System.out.println(userPokemon);
         return userPokemon;
     }
+
+
+
+
+
+
+
+
+
+
+
+    /*
 //-----------------------------------------------------------------------------------------------
 
 
@@ -208,5 +220,7 @@ public class Ui {
             default -> {}
         }
     }
+
+     */
 
 }

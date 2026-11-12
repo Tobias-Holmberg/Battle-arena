@@ -15,13 +15,15 @@ public class Umbreon extends Pokemon {
         addAction(AttackList.DARK_PULSE);
     }
 }
-
 /*
-
-        HP: 140 (basstat)
+        HP: 140
         Mana: 25
         DARK
-        Super effective mot: Fire, Ground, Rock
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Psychic, Ghost                     (2x dmg)
+        Less effective mot: Fighting, Dark                      (50% mindre dmg)
+        No effective mot: Ingen                                 (0 dmg)
 
         Quick Attack
         Damage: 10

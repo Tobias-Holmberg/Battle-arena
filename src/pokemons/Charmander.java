@@ -13,38 +13,43 @@ public class Charmander extends Pokemon {
         addAction(AttackList.EMBER);
         addAction(AttackList.FIRE_FANG);
         addAction(AttackList.FLAMETHROWER);
+
         addAction(DefenceList.GROWL);
         addAction(DefenceList.SMOKESCREEN);
         addAction(DefenceList.PROTECT);
     }
 }
     /*
-        HP: 105 (basstat)
+        HP: 105
         Mana: 25
         Fire
-        Super effective mot: Grass
+
+        Even effective mot: De andra typer                       (Normal dmg)
+        Super effective mot: Grass, Ice, Bug, Steel              (2x dag)
+        Less effective mot: Fire, Water, Rock, Dragon            (50% mindre dmg)
+        No effective mot: Ingen                                  (0 dmg)
 
         Scratch
         Damage: 10
         Mana: 3
         Typ: Normal
-        Charmanders basattack, motsvarar Quick Attack / Tackle.
+        Charmander basattack, motsvarar Quick Attack / Tackle.
 
         Ember
         Damage: 15
         Mana: 5
         Typ: Fire
-        Charmanders standard‑eldattack, motsvarar Water Gun / Razor Leaf / Thunder Shock / Confusion.
+        Charmander standard‑eldattack, motsvarar Water Gun / Razor Leaf / Thunder Shock / Confusion.
 
         Fire Fang
         Damage: 18
         Mana: 7
         Typ: Fire
-        Charmanders “mellanattack”, motsvarar Bite / Thunder Fang / Psybeam.
+        Charmander “mellanattack”, motsvarar Bite / Thunder Fang / Psybeam.
 
         Flamethrower
         Damage: 25
         Mana: 10
         Typ: Fire
-        Charmanders starkaste attack, motsvarar Aqua Tail / Thunder / Psychic / Dark Pulse.
+        Charmander starkaste attack, motsvarar Aqua Tail / Thunder / Psychic / Dark Pulse.
     */

@@ -16,10 +16,14 @@ public class Flareon extends Pokemon {
     }
 }
 /*
-        HP: 115 (basstat)
+        HP: 115
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Fire
+
+        Even effective mot: De andra typer                       (Normal dmg)
+        Super effective mot: Grass, Ice, Bug, Steel              (2x dmg)
+        Less effective mot: Fire, Water, Rock, Dragon            (50% mindre dmg)
+        No effective mot: Ingen                                  (0 dmg)
 
         Quick Attack
         Damage: 10
@@ -43,6 +47,5 @@ public class Flareon extends Pokemon {
         Damage: 25
         Mana: 10
         Typ: Fire
-        Flareons starkaste attack, motsvarar Aqua Tail / Thunder / Mega Drain‑värde.
+        Flareon starkaste attack, motsvarar Aqua Tail / Thunder / Mega Drain‑värde.
 */
-

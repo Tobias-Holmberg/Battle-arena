@@ -15,22 +15,26 @@ public class Cubone extends Pokemon {
         addAction(AttackList.BONEMERANG);
         addAction(AttackList.EARTHQUAKE);
         addAction(AttackList.TACKLE);
+
         addAction(DefenceList.GROWL);
         addAction(DefenceList.DETECT);
     }
 }
-
 /*
-        HP: 120 (basstat)
+        HP: 120
         Mana: 25
         Ground
-        Super effective mot: Non
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Grass, Ground, Flying, Dragon      (2x dmg)
+        Less effective mot: Fire, Water, Steel                  (50% mindre dmg)
+        No effective mot: Flying                                (0 dmg)
 
         Bone Club
         Damage: 10
         Mana: 3
         Typ: Ground
-        Cubones basattack, motsvarar Tackle / Scratch / Quick Attack i styrka.
+        Cubone basattack, motsvarar Tackle / Scratch / Quick Attack i styrka.
 
         Headbutt
         Damage: 15
@@ -42,11 +46,11 @@ public class Cubone extends Pokemon {
         Damage: 18
         Mana: 7
         Typ: Ground
-        Cubones signaturattack, motsvarar Bite / Fire Fang / Thunder Fang / Psybeam.
+        Cubone signaturattack, motsvarar Bite / Fire Fang / Thunder Fang / Psybeam.
 
         Earthquake
         Damage: 25
         Mana: 10
         Typ: Ground
-        Cubones starkaste attack, motsvarar Flamethrower / Aqua Tail / Thunder / Psychic / Dark Pulse.
+        Cubone starkaste attack, motsvarar Flamethrower / Aqua Tail / Thunder / Psychic / Dark Pulse.
 */

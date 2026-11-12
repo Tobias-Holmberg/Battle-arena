@@ -16,10 +16,14 @@ public class Sandshrew extends Pokemon {
     }
 }
 /*
-        HP: 115 (basstat)
+        HP: 115
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Ground
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Grass, Ground, Flying, Dragon      (2x dmg)
+        Less effective mot: Fire, Water, Steel                  (50% mindre dmg)
+        No effective mot: Flying                                (0 dmg)
 
         Scratch
         Damage: 10

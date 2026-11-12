@@ -16,10 +16,14 @@ public class Jolteon extends Pokemon {
     }
 }
 /*
-        HP: 110 (basstat)
+        HP: 110
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Electric
+
+        Even effective mot: De andra typer                       (Normal dmg)
+        Super effective mot: Water, Flying                       (2x dmg)
+        Less effective mot: Electric, Grass, Dragon              (50% mindre dmg)
+        No effective mot: Ground                                 (0 dmg)
 
         Quick Attack
         Damage: 10

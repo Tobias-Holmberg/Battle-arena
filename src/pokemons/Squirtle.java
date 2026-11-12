@@ -15,13 +15,15 @@ public class Squirtle extends Pokemon {
         addAction(AttackList.AQUA_TAIL);
     }
 }
-
 /*
-
-        HP: 120 (basstat)
+        HP: 120
         Mana: 25
         Water
-        Super effective mot: Fire, Ground, Rock
+
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Fire, Ground Rock                  (2x dmg)
+        Less effective mot: Water, Grass, Dragon                (50% mindre dmg)
+        No effective mot: Ingen                                 (0 dmg)
 
         Tackle
         Damage: 10

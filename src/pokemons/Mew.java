@@ -16,10 +16,14 @@ public class Mew extends Pokemon {
     }
 }
 /*
-        HP: 135 (basstat)
+        HP: 135
         Mana: 25
         Water
-        Super effective mot: Fire, Ground, Rock
+
+        Even effective mot: De andra typer                  (Normal dmg)
+        Super effective mot: Fighting, Poison               (2x dmg)
+        Less effective mot: Psychic, Steel                  (50% mindre dmg)
+        No effective mot: Dark                              (0 dmg)
 
         Pound
         Damage: 10

@@ -14,11 +14,16 @@ public class Vaporeon extends Pokemon {
         addAction(AttackList.BITE);
         addAction(AttackList.AQUA_TAIL);
     }
+}
+/*
+        HP: 130
+        Mana: 25
+        Water
 
-    /*
-    HP: 130 (basstat)
-    Water
-    Super effective mot: Fire, Ground, Rock
+        Even effective mot: Resten                              (Normal dmg)
+        Super effective mot: Fire, Ground Rock                  (2x dmg)
+        Less effective mot: Water, Grass, Dragon                (50% mindre dmg)
+        No effective mot: Ingen                                 (0 dmg)
 
         Quick Attack ✅
         Damage: 10
@@ -43,5 +48,4 @@ public class Vaporeon extends Pokemon {
         Mana: 10
         Typ: Water
         Vaporeon starkaste attack, motsvarar Flamethrower.
-     */
-}
+*/

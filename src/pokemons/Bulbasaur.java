@@ -14,17 +14,21 @@ public class Bulbasaur extends Pokemon {
         addAction(AttackList.RAZOR_LEAF);
         addAction(AttackList.POISON_POWDER);
         addAction(AttackList.MEGA_DRAIN);
+
         addAction(DefenceList.SLEEP_POWDER);
         addAction(DefenceList.GROWL);
         addAction(DefenceList.AMNESIA);
     }
 }
-    /*
-
-        HP: 115 (basstat)
+/*
+        HP: 115
         Mana: 25
         Grass
-        Super effective mot: Grass
+
+        Even effective mot: De andra typer                                      (Normal dmg)
+        Super effective mot: Water, Ground, Rock                                (2x dag)
+        Less effective mot: Fire, Grass, Poison, Flying, Bug, Dragon, Steel     (50% mindre dmg)
+        No effective mot: Ingen                                                 (0 dmg)
 
         Tackle
         Damage: 10

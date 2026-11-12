@@ -14,16 +14,21 @@ public class Espeon extends Pokemon {
         addAction(AttackList.CONFUSION);
         addAction(AttackList.PSYBEAM);
         addAction(AttackList.PSYCHIC);
+
         addAction(DefenceList.GROWL);
         addAction(DefenceList.LIGHT_SCREEN);
         addAction(DefenceList.REFLECT);
     }
 }
 /*
-        HP: 115 (basstat)
+        HP: 115
         Mana: 25
-        Water
-        Super effective mot: Fire, Ground, Rock
+        Psychic
+
+        Even effective mot: De andra typer                  (Normal dmg)
+        Super effective mot: Fighting, Poison               (2x dmg)
+        Less effective mot: Psychic, Steel                  (50% mindre dmg)
+        No effective mot: Dark                              (0 dmg)
 
         Quick Attack
         Damage: 10

@@ -14,17 +14,21 @@ public class Eevee extends Pokemon {
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.BITE);
         addAction(AttackList.SWIFT);
+
         addAction(DefenceList.GROWL);
         addAction(DefenceList.PROTECT);
         addAction(DefenceList.ENDURE);
     }
 }
-
 /*
-        HP: 110 (basstat)
+        HP: 110
         Mana: 25
         Normal
-        Super effective mot: Non
+
+        Even effective mot: ingen (Normal dmg)
+        Super effective mot: ingen
+        Less effective mot: Rock, Steel (50% mindre dmg)
+        No effective mot: Ghost
 
         Tackle
         Damage: 10
