@@ -3,12 +3,12 @@ package actions;
 import pokemons.ElementType;
 import pokemons.Pokemon;
 
-public class Defence implements Action{
+public class Defence implements Action {
+    private static final double MAX_DAMAGE_REDUCTION_FACTOR = 1000;
     private final String name;
     private final ElementType type;
     private final int manaCost;
     private final double damageReductionFactor;
-    private final static double MAX_DAMAGE_REDUCTION_FACTOR = 1000;
 
     public Defence(String name, ElementType type, double damageReductionFactor, int manaCost) {
         this.name = name;
@@ -23,27 +23,25 @@ public class Defence implements Action{
     }
 
     public int reduceDamage(int damage, ElementType attackType) {
+        if (damage < 0) {
+            throw new IllegalArgumentException("Negative damage");
+        }
         double multiplier = ElementEffectiveness.getMultiplier(attackType, type);
 
-        if (multiplier == 0) {
-            return 0;
-        }
-
-        double modifiedDamageReductionFactor = damageReductionFactor / multiplier;
-
-        modifiedDamageReductionFactor = modifiedDamageReductionFactor < 1
-                ? 1 // defence can never increase incoming damage
-                : Math.min(modifiedDamageReductionFactor, MAX_DAMAGE_REDUCTION_FACTOR);
-
-        return Math.max(0, (int) (damage/modifiedDamageReductionFactor));
+        // defence can never increase incoming damage
+        return Math.min(damage, (int) (damage * multiplier / damageReductionFactor));
     }
 
     public ElementType getType() {
         return type;
     }
 
+    public double getDamageReductionFactor() {
+        return damageReductionFactor;
+    }
+
     @Override
-    public String getDescription(){
+    public String getDescription() {
         return type + " defence " + name + " (damage reduction factor " + damageReductionFactor
                 + ", " + manaCost + " mana)";
     }
@@ -60,11 +58,11 @@ public class Defence implements Action{
 
     @Override
     public boolean execute(Pokemon player, Pokemon target) {
-        return execute (player);
+        return execute(player);
     }
 
     @Override
-    public boolean execute (Pokemon player){
+    public boolean execute(Pokemon player) {
         if (!player.spendMana(manaCost)) {
             System.out.println("Insufficient mana.");
             return false;
