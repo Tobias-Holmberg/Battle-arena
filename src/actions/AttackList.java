@@ -49,7 +49,7 @@ public class AttackList {
     public static final Attack MEGA_DRAIN = new Attack("Mega Drain", ElementType.GRASS, 12, 6);
 
     //GROUND ATTACKS
-    public static final Attack SAND_ATTACK = new Attack("Sand Attack", ElementType.GROUND, 0, 5);
+    public static final Attack SAND_ATTACK = new Attack("Sand Attack", ElementType.GROUND, 13, 4);
     public static final Attack EARTHQUAKE = new Attack("Earthquake", ElementType.GROUND, 25, 10);
     public static final Attack BONE_CLUB = new Attack("Bone Club", ElementType.GROUND, 10, 3);
     public static final Attack BONEMERANG = new Attack("Bonemerang", ElementType.GROUND, 18, 7);
@@ -71,7 +71,7 @@ public class AttackList {
     public static final Attack SLAM = new Attack("Slam", ElementType.NORMAL, 20, 7);
 
     //POISON ATTACKS
-    public static final Attack POISON_POWDER = new Attack("Poison Powder", ElementType.POISON, 0, 5);
+    public static final Attack POISON_POWDER = new Attack("Poison Powder", ElementType.POISON, 15, 5);
     public static final Attack POISON_JAB = new Attack("Poison JaB", ElementType.POISON, 18, 6);
     public static final Attack SMOG = new Attack("Smog", ElementType.POISON, 15, 5);
     public static final Attack SLUDGE = new Attack("Sludge", ElementType.POISON, 18, 7);
