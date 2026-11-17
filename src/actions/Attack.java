@@ -30,7 +30,7 @@ public class Attack implements Action{
 
     @Override
     public String getDescription(){
-        return type + " attack " + name + " (damage " + getDamage() + " HP, " + getManaCost() + " mana)";
+        return type + " attack " + name + " (damage " + damage + " HP, " + manaCost + " mana)";
     }
 
     @Override
@@ -51,21 +51,58 @@ public class Attack implements Action{
 
     @Override
     public boolean execute(Pokemon player, Pokemon target) {
-        if (!player.spendMana(getManaCost())) {
+        if (!player.spendMana(manaCost)) {
             System.out.println("Insufficient mana.");
             return false;
         }
-        System.out.println( "Pokemon " + player.getName() + " attacks Pokemon " + target.getName()
+
+        System.out.println("Pokemon " + player.getName() + " attacks Pokemon " + target.getName()
                 + " with " + getDescription());
-        int actualDamage = getDamage();
+
+        double effectivenessMultiplier = ElementEffectiveness.getMultiplier(type, target.getType());
+        int actualDamage = (int) (damage * effectivenessMultiplier);
+
+        showEffectivenessMessage(type, target.getType(), damage, actualDamage,
+                "attack", "pokemon type");
+        System.out.println("Actual damage is " + actualDamage + " HP");
+
         if (target.getActiveDefence() != null) {
-            actualDamage = target.getActiveDefence().reduceDamage(actualDamage);
-            System.out.println("Pokemon " + target.getName() + " defends with "
-                + target.getActiveDefence().getDescription() + " reducing actual damage to "
-                + actualDamage + " HP.");
+            int expectedDamage = (int) (actualDamage / target.getActiveDefence().getDamageReductionFactor());
+            actualDamage = target.getActiveDefence().reduceDamage(actualDamage, type);
+
+            System.out.println("\nPokemon " + target.getName() + " defends with "
+                    + target.getActiveDefence().getDescription() + " reducing actual damage to "
+                    + actualDamage + " HP.");
+
+            showEffectivenessMessage(target.getActiveDefence().getType(), type,
+                    -expectedDamage, -actualDamage, "defence", "attack type");
+
             target.setActiveDefence(null);
         }
         target.takeDamage(actualDamage);
         return true;
+    }
+
+    private void showEffectivenessMessage(ElementType actionElementType,
+                                          ElementType targetElementType,
+                                          int expectedDamage,
+                                          int actualDamage,
+                                          String actionDesc,
+                                          String targetDesc) {
+        String message = null;
+        if (actualDamage > expectedDamage) {
+            message = " is super-effective against ";
+        } else if (actualDamage < expectedDamage) {
+            if (actualDamage == 0) {
+                message = " has no effect on ";
+            } else {
+                message = " is not very effective against ";
+            }
+        }
+
+        if (message != null) {
+            System.out.println(actionElementType + " " + actionDesc
+                            + message + targetElementType + " " + targetDesc + "!");
+        }
     }
 }
