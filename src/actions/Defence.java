@@ -17,9 +17,13 @@ public class Defence implements Action {
 
         if (damageReductionFactor < 1) {
             throw new IllegalArgumentException("Damage reduction factor should be >= 1");
-        } else {
-            this.damageReductionFactor = Math.min(damageReductionFactor, MAX_DAMAGE_REDUCTION_FACTOR);
         }
+        if (damageReductionFactor > MAX_DAMAGE_REDUCTION_FACTOR) {
+            System.out.println("Damage reduction factor exceeds max allowed," +
+                    " setting damage reduction factor to 1000.");
+        }
+
+            this.damageReductionFactor = Math.min(damageReductionFactor, MAX_DAMAGE_REDUCTION_FACTOR);
     }
 
     public int reduceDamage(int damage, ElementType attackType) {
@@ -63,6 +67,11 @@ public class Defence implements Action {
 
     @Override
     public boolean execute(Pokemon player) {
+        if (player == null) {
+            System.out.println("Null argument is not allowed");
+            return false;
+        }
+
         if (!player.spendMana(manaCost)) {
             System.out.println("Insufficient mana.");
             return false;
