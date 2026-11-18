@@ -51,6 +51,10 @@ public class Attack implements Action{
 
     @Override
     public boolean execute(Pokemon player, Pokemon target) {
+        if (player == null || target == null) {
+            return false;
+        }
+
         if (!player.spendMana(manaCost)) {
             System.out.println("Insufficient mana.");
             return false;
