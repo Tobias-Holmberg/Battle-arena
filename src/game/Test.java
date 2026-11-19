@@ -16,7 +16,7 @@ public class Test {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        ActionSelector playerSelector = new HumanActionSelector(scanner);
+        ActionSelector playerSelector = new HumanActionSelector();
         ActionSelector enemySelector = new RandomActionSelector(random);
         Battle battle = new Battle(player, enemy, playerSelector, enemySelector);
         if (battle.fightToTheDeath()){

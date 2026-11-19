@@ -1,5 +1,7 @@
 package validator;
 
+import pokemons.ElementType;
+
 import java.util.Scanner;
 
 public class InputHelper {
@@ -24,5 +26,19 @@ public class InputHelper {
                 System.out.println("Cannot convert to integer, try again");
             }
         }
-}
+    }
+
+    public static ElementType chooseElementType(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+
+            String input = scanner.nextLine().trim().toUpperCase();
+
+            try {
+                return ElementType.valueOf(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Unknown type, try again.");
+            }
+        }
+    }
 }
