@@ -21,28 +21,50 @@ public class HealTest {
         potion = HealPotionType.LARGE;
         heal = new Heal(potion);
         player = new Bulbasaur();
-        enemy = new Charmander();
     }
 
     @Test
-    void healShouldAlwaysAddHPbyPotion(){
+    void healShouldRestoreHPByPotionVolume(){
         player.takeDamage(player.getCurrentHealth());
         int hpBefore = player.getCurrentHealth();
-        heal.execute(player, enemy);
+
+        heal.execute(player);
 
         assertEquals(hpBefore + potion.getPotionVolume(), player.getCurrentHealth());
     }
 
     @Test
-    void healShouldNotMakeCurrentHealthGreaterThanMaxHealth(){
-        heal.execute(player, enemy);
-        assertTrue(player.getMaxHealth() >= player.getCurrentHealth());
+    void healShouldConsumeManaWhenSuccessful() {
+        player.takeDamage(player.getCurrentHealth());
+        int manaBefore = player.getCurrentMana();
+
+        assertTrue(heal.execute(player));
+
+        assertEquals(manaBefore - heal.getManaCost(), player.getCurrentMana());
     }
 
     @Test
-    void checkThatPokemonCannotHealItselfIfInsufficientMana(){
-        player.spendMana(player.getMaxMana());
-        assertFalse(heal.execute(player, enemy));
+    void healShouldNotMakeCurrentHealthGreaterThanMaxHealth(){
+        player.takeDamage(1);
+        heal.execute(player);
+        assertEquals(player.getMaxHealth(), player.getCurrentHealth());
+    }
+
+    @Test
+    void healShouldReturnFalseIfInsufficientMana(){
+        player.spendMana(player.getCurrentMana());
+        int hpBefore = player.getCurrentHealth();
+        int manaBefore = player.getCurrentMana();
+
+        assertFalse(heal.execute(player));
+
+        assertEquals(hpBefore, player.getCurrentHealth());
+        assertEquals(manaBefore, player.getCurrentMana());
+    }
+
+    @Test
+    void healShouldReturnFalseIfNullArgument() {
+        assertFalse(heal.execute(null));
     }
 
 }
