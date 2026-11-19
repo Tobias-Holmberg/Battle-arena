@@ -34,7 +34,7 @@ public class Ui {
     }
 
     private static Pokemon choosePokemon() {
-        System.out.println("Choose pokemon type:");
+        System.out.println("Choose pokémon type:");
         for (ElementType elementType : ElementType.values()) {
             System.out.println(elementType);
         }

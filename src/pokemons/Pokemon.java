@@ -29,6 +29,7 @@ public abstract class Pokemon {
         addAction(new Heal(HealPotionType.SMALL));
         addAction(new Heal(HealPotionType.MEDIUM));
         addAction(new Heal(HealPotionType.LARGE));
+        addAction(new Mana(ManaPotionType.SMALL));
     }
 
     public PokemonSpecies getName() {
