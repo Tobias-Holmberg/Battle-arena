@@ -108,6 +108,16 @@ public abstract class Pokemon {
         currentHealth = Math.min(maxHealth, currentHealth);
     }
 
+    public void addMana(int mana) {
+        if (mana < 0) {
+            throw new IllegalArgumentException("Negative portion is not allowed");
+        }
+        //pokemon.addHP(-20);
+
+        currentMana += mana;
+        currentMana = Math.min(maxMana, currentMana);
+    }
+
     public boolean isAlive(){
         return currentHealth > 0;
     }

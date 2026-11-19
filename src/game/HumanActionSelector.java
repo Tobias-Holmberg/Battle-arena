@@ -39,6 +39,10 @@ public class HumanActionSelector implements ActionSelector {
     private List<ActionType> getAvailableActionTypesList(Pokemon player) {
         return Arrays.stream(ActionType.values())
                 .filter(actionType -> !getAvailableActions(player, actionType).isEmpty())
+                .filter(actionType -> actionType != ActionType.HEAL ||
+                        (player.getCurrentHealth() < player.getMaxHealth()))
+                .filter(actionType -> actionType != ActionType.MANA ||
+                        (player.getCurrentMana() < player.getMaxMana()))
                 .toList();
     }
 

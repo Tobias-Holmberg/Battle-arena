@@ -31,6 +31,7 @@ public class Mana implements Action{
     }
     @Override
     public boolean execute(Pokemon player) {
-        return execute(player);
+        player.addMana(potion.getPotionVolume());
+        return true;
     }
 }
