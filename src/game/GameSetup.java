@@ -1,0 +1,35 @@
+package game;
+
+import pokemons.Pokemon;
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class GameSetup {
+
+    private final Scanner scanner;
+    private final PokemonSelector pokemonSelector;
+    private final ActionSelector playerActionSelector;
+    private final ActionSelector enemyActionSelector;
+
+    public GameSetup(Scanner scanner) {
+        this.scanner = scanner;
+        Random random = new Random();
+        pokemonSelector = new PokemonSelector(random);
+        playerActionSelector = new HumanActionSelector();
+        enemyActionSelector = new RandomActionSelector(random);
+    }
+
+    public Battle createBattle() {
+        printHeader("First step is to choose your own Pokémon");
+        Pokemon player = pokemonSelector.choosePokemon();
+        printHeader("Next step is to choose a Pokémon-enemy");
+        Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
+        return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
+    }
+
+    private void printHeader(String header) {
+        System.out.println("------------------------------------------------------------------------------------");
+        System.out.println("\n" + header + "\n");
+    }
+}
