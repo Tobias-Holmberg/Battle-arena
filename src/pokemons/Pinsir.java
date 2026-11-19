@@ -1,5 +1,4 @@
 package pokemons;
-
 import actions.AttackList;
 
 public class Pinsir extends Pokemon {
