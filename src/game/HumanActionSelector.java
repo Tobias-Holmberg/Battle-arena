@@ -6,15 +6,10 @@ import pokemons.Pokemon;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Scanner;
+
+import static validator.InputHelper.readIntInInterval;
 
 public class HumanActionSelector implements ActionSelector {
-
-    private final Scanner scanner;
-
-    public HumanActionSelector(Scanner scanner) {
-        this.scanner = scanner;
-    }
 
     @Override
     public Action selectAction(Pokemon pokemon, boolean attackRequired) {
@@ -64,22 +59,4 @@ public class HumanActionSelector implements ActionSelector {
         return actions.get(choice - 1); // index = choice - 1
     }
 
-    private int readIntInInterval(String prompt, int minValue, int maxValue) {
-        String input;
-        int number;
-        while (true) {
-            System.out.print(prompt);
-            input = scanner.nextLine().trim();
-            try {
-                number = Integer.parseInt(input);
-                if (number >= minValue && number <= maxValue) {
-                    return number;
-                }
-                System.out.println("Number should be in interval [" + minValue
-                        + ", " + maxValue + "], try again");
-            } catch (NumberFormatException e) {
-                System.out.println("Cannot convert to integer, try again");
-            }
-        }
-    }
 }
