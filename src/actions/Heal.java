@@ -31,6 +31,10 @@ public class Heal implements Action{
     }
 
     public boolean execute(Pokemon player) {
+        if (player == null) {
+            System.out.println("Null argument is not allowed");
+            return false;
+        }
         if (!player.spendMana(getManaCost())) {
             System.out.println("Insufficient mana.");
             return false;
