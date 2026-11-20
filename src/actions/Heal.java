@@ -37,7 +37,7 @@ public class Heal implements Action{
         }
 
         if (player.getCurrentHealth() == player.getMaxHealth()) {
-            System.out.println("You already have max HP");
+            System.out.println("Pokémon " + player.getName() + " already has full health.");
             return false;
         }
 
@@ -47,7 +47,7 @@ public class Heal implements Action{
         }
 
         player.addHP(potion.getPotionVolume());
-        System.out.println("Pokemon " + player.getName() + " heals itself with a " + potion + " potion.");
+        System.out.println("Pokemon " + player.getName() + " heals itself using a " + potion + " potion.");
         return true;
     }
 }
