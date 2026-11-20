@@ -10,7 +10,7 @@ import java.util.Scanner;
 
 public class Test {
     public static void main(String[] args) {
-        Pokemon player = new Cubone(); //Bulbasaur();
+        Pokemon player = new Bulbasaur();
         Pokemon enemy = new Charmander();
 
         Scanner scanner = new Scanner(System.in);
@@ -19,12 +19,7 @@ public class Test {
         ActionSelector playerSelector = new HumanActionSelector();
         ActionSelector enemySelector = new RandomActionSelector(random);
         Battle battle = new Battle(player, enemy, playerSelector, enemySelector);
-        if (battle.fightToTheDeath()){
-            System.out.println("Player has won!");
-        } else {
-            System.out.println("Enemy has won!");
-        }
-
+        System.out.println(battle.fightToTheDeath());
         scanner.close();
     }
 }
