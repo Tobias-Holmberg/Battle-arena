@@ -24,7 +24,7 @@ public class Battle {
     }
 
     // can be improved
-    public boolean fightToTheDeath() {
+    public String fightToTheDeath() {
         printBattleStart();
         int round = 0;
 
@@ -44,7 +44,16 @@ public class Battle {
             playTurn(player2, player1, player2Selector);
             System.out.println(ANSI_RESET);
         }
-        return player1.isAlive();
+
+        return getBattleResultMessage(player1, player2, round);
+    }
+
+    private String getBattleResultMessage(Pokemon player1, Pokemon player2, int numRounds) {
+        String result = player1.isAlive()
+                ? " has defeated "
+                : " has been defeated by ";
+
+        return player1 + result + player2 + " in " + numRounds + " rounds";
     }
 
     private void playTurn(Pokemon player, Pokemon enemy, ActionSelector selector) {
