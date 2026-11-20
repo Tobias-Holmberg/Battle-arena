@@ -4,15 +4,17 @@ import pokemons.Pokemon;
 
 public class Mana implements Action{
 
-    private final ManaPotionType potion;
+    private final ManaPotionType manaPotionType;
+    private int potionAmount;
 
     public Mana(ManaPotionType potion) {
-        this.potion = potion;
+        manaPotionType = potion;
+        potionAmount = potion.getAmountPotions();
     }
 
     @Override
     public String getDescription() {
-        return potion.name();
+        return manaPotionType.name();
     }
 
     // Kanske behöver göra om då det kostar inte någon mana
@@ -25,6 +27,7 @@ public class Mana implements Action{
     public ActionType getActionType() {
         return ActionType.MANA;
     }
+
     @Override
     public boolean execute(Pokemon player, Pokemon enemy) {
 
@@ -32,9 +35,32 @@ public class Mana implements Action{
         System.out.println("Mana " + player.getName() + " has been added to " + potion.name());
         return true;
     }
+
     @Override
     public boolean execute(Pokemon player) {
-        player.addMana(potion.getPotionVolume());
+        if (player == null) {
+            System.out.println("Null argument is not allowed");
+            return false;
+        }
+
+        if (player.getCurrentMana() == player.getMaxMana()) {
+            System.out.println("Pokémon " + player.getName() + " already has full mana.");
+            return false;
+        }
+
+        if (potionAmount < 1) {
+            return false;
+        }
+
+        player.addMana(manaPotionType.getPotionVolume());
+        potionAmount--;
+
+        System.out.println("Pokémon " + player.getName() + " restores its mana using a " + manaPotionType + " potion.");
+
+        if (potionAmount == 0) {
+            player.getActions().remove(this);
+            System.out.println("Pokémon " + player.getName() + " has run out of " + manaPotionType + " potions.");
+        }
         return true;
     }
 }
