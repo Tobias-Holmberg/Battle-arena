@@ -27,7 +27,10 @@ public class Mana implements Action{
     }
     @Override
     public boolean execute(Pokemon player, Pokemon enemy) {
-        return execute(player);
+
+        player.addMana(getManaCost());
+        System.out.println("Mana " + player.getName() + " has been added to " + potion.name());
+        return true;
     }
     @Override
     public boolean execute(Pokemon player) {

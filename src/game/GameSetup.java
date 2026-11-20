@@ -21,7 +21,7 @@ public class GameSetup {
     }
 
     public Battle createBattle() {
-        printHeader("First step is to choose your own Pokémon");
+        printHeader("* Select a Pokémon Type *");
         Pokemon player = pokemonSelector.choosePokemon();
         printHeader("Next step is to choose a Pokémon-enemy");
         Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
@@ -33,3 +33,6 @@ public class GameSetup {
         System.out.println("\n" + header + "\n");
     }
 }
+
+
+// Snygga till utskrift

@@ -18,6 +18,7 @@ public class PokemonSelector {
     }
 
     public Pokemon choosePokemon() {
+
         ElementType pokemonType = choosePokemonType();
         List<PokemonSpecies> availablePokemonSpecies = getPokemonSpeciesByType(pokemonType);
 
@@ -29,6 +30,7 @@ public class PokemonSelector {
         return createPokemon(selectedSpecies);
     }
 
+    //
     public Pokemon chooseEnemyPokemon() {
         System.out.println("1. Choose enemy Pokémon");
         System.out.println("2. Random enemy Pokémon");
@@ -42,25 +44,35 @@ public class PokemonSelector {
         }
     }
 
+    //
     private Pokemon getRandomPokemon() {
         int index = random.nextInt(PokemonSpecies.values().length);
         return createPokemon(PokemonSpecies.values()[index]);
     }
 
+    // Method displays Pokémon element
     private ElementType choosePokemonType() {
-        System.out.println("Choose Pokémon type:");
+
+        int count = 0;
+
         for (ElementType type : ElementType.values()) {
-            System.out.println("\t" + type);
+            count ++;
+            System.out.printf("%-20s", "* " + type);
+            if(count % 4 == 0){
+                System.out.println();
+            }
         }
-        return validator.InputHelper.chooseElementType("\nYour choice: ");
+        return validator.InputHelper.chooseElementType("\nEnter type: ");
     }
 
+    //
     private List<PokemonSpecies> getPokemonSpeciesByType(ElementType type) {
         return Arrays.stream(PokemonSpecies.values())
                 .filter(pokemonSpecies -> pokemonSpecies.getType() == type)
                 .toList();
     }
 
+    //
     private PokemonSpecies choosePokemonSpecies(List<PokemonSpecies> speciesList) {
         System.out.println("Choose your Pokémon:");
 
@@ -72,9 +84,13 @@ public class PokemonSelector {
         return speciesList.get(choice - 1);
     }
 
+    // Ändra denna
     private Pokemon createPokemon(PokemonSpecies pokemonSpecies) {
+
         Pokemon pokemon = pokemonSpecies.create();
+
         System.out.println(pokemon);
+
         return pokemon;
     }
 

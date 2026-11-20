@@ -29,11 +29,6 @@ public class Attack implements Action{
     }
 
     @Override
-    public String getDescription(){
-        return type + " attack " + name + " (damage " + damage + " HP, " + manaCost + " mana)";
-    }
-
-    @Override
     public int getManaCost() {
         return manaCost;
     }
@@ -41,6 +36,15 @@ public class Attack implements Action{
     @Override
     public ActionType getActionType() {
         return ActionType.ATTACK;
+    }
+
+
+    @Override
+    public String getDescription() {
+        return "\t  " + name;
+    }
+    public String getStats() {
+        return "Damage: " + damage + " Mana:" + manaCost;
     }
 
     @Override
