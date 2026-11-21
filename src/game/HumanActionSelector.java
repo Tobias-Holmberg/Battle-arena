@@ -2,7 +2,6 @@ package game;
 
 import actions.Action;
 import actions.ActionType;
-import actions.Attack;
 import pokemons.Pokemon;
 
 import java.util.Arrays;
@@ -60,18 +59,18 @@ public class HumanActionSelector implements ActionSelector {
 
         for (int i = 0; i < actions.size(); i += 2) {
 
-            Attack left = (Attack) actions.get(i);
+            Action left = actions.get(i);
 
-            Attack right = null;
+            Action right = null;
 
             if (i + 1 < actions.size()) {
-                right = (Attack) actions.get(i + 1);
+                right = actions.get(i + 1);
             }
-            System.out.printf("%-20s %-20s%n", (i + 1) + ". " + left.getDescription(),
+            System.out.printf("%-30s     %-30s%n", (i + 1) + ". " + left.getDescription(),
                     right == null ? "" : (i + 2) + ". " + right.getDescription()
             );
 
-            System.out.printf("%-20s %-20s%n%n", "   " + left.getStats(),
+            System.out.printf("%-30s     %-30s%n%n", "   " + left.getStats(),
                     right == null ? "" : "   " + right.getStats()
             );
         }

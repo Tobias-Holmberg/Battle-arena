@@ -4,15 +4,20 @@ import pokemons.Pokemon;
 
 public class Mana implements Action{
 
-    private final ManaPotionType potion;
+    private final ManaPotionType manaPotionType;
 
     public Mana(ManaPotionType potion) {
-        this.potion = potion;
+        manaPotionType = potion;
     }
 
     @Override
     public String getDescription() {
-        return potion.name();
+        return "Mana potion " + manaPotionType;
+    }
+
+    @Override
+    public String getStats() {
+        return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: ";
     }
 
     // Kanske behöver göra om då det kostar inte någon mana
@@ -25,16 +30,15 @@ public class Mana implements Action{
     public ActionType getActionType() {
         return ActionType.MANA;
     }
+
     @Override
     public boolean execute(Pokemon player, Pokemon enemy) {
-
-        player.addMana(getManaCost());
-        System.out.println("Mana " + player.getName() + " has been added to " + potion.name());
-        return true;
+        return execute(player);
     }
+
     @Override
     public boolean execute(Pokemon player) {
-        player.addMana(potion.getPotionVolume());
+        player.addMana(manaPotionType.getPotionVolume());
         return true;
     }
 }
