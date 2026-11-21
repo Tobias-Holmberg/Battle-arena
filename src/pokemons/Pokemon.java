@@ -34,6 +34,8 @@ public abstract class Pokemon {
         addAction(new Heal(HealPotionType.MEDIUM));
         addAction(new Heal(HealPotionType.LARGE));
         addAction(new Mana(ManaPotionType.SMALL));
+        addAction(new Mana(ManaPotionType.MEDIUM));
+        addAction(new Mana(ManaPotionType.LARGE));
     }
 
     public PokemonSpecies getName() {
@@ -116,7 +118,6 @@ public abstract class Pokemon {
         if (mana < 0) {
             throw new IllegalArgumentException("Negative portion is not allowed");
         }
-        //pokemon.addHP(-20);
 
         currentMana += mana;
         currentMana = Math.min(maxMana, currentMana);
