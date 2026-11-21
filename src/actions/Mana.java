@@ -14,10 +14,14 @@ public class Mana implements Action{
 
     @Override
     public String getDescription() {
-        return manaPotionType.name();
+        return "Mana potion " + manaPotionType;
     }
 
-    // Kanske behöver göra om då det kostar inte någon mana
+    @Override
+    public String getStats() {
+        return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: " + potionAmount;
+    }
+  
     @Override
     public int getManaCost(){
         return 0;

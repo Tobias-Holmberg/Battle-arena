@@ -46,8 +46,12 @@ public class Defence implements Action {
 
     @Override
     public String getDescription() {
-        return type + " defence " + name + " (damage reduction factor " + damageReductionFactor
-                + ", " + manaCost + " mana)";
+        return type + " " + name;
+    }
+
+    @Override
+    public String getStats() {
+        return "Reduction: " + damageReductionFactor + "   Mana: " + manaCost;
     }
 
     @Override

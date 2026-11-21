@@ -28,6 +28,7 @@ public class HumanActionSelector implements ActionSelector {
     private ActionType chooseActionType(Pokemon player) {
         List<ActionType> actionTypesForCurrentMana = getAvailableActionTypesList(player);
         System.out.println("Choose action type:");
+
         for (int i = 0; i < actionTypesForCurrentMana.size(); i++) {
             System.out.println((i + 1) + ". " + actionTypesForCurrentMana.get(i));
         }
@@ -53,14 +54,32 @@ public class HumanActionSelector implements ActionSelector {
                 .toList();
     }
 
+    // Skriver ut attacker 1-2 och sen 3-4 och sen 5
     public Action chooseAction(List<Action> actions) {
-        System.out.println("Choose action: ");
-        for (int i = 0; i < actions.size(); i++) {
-            System.out.println((i + 1) + ". " + actions.get(i).getDescription());
-        }
-        int choice = readIntInInterval("\nChoice (1-" + actions.size() + "): ",
-                1, actions.size());
-        return actions.get(choice - 1); // index = choice - 1
-    }
 
+        for (int i = 0; i < actions.size(); i += 2) {
+
+            Action left = actions.get(i);
+
+            Action right = null;
+
+            if (i + 1 < actions.size()) {
+                right = actions.get(i + 1);
+            }
+            System.out.printf("%-30s     %-30s%n", (i + 1) + ". " + left.getDescription(),
+                    right == null ? "" : (i + 2) + ". " + right.getDescription()
+            );
+
+            System.out.printf("%-30s     %-30s%n%n", "   " + left.getStats(),
+                    right == null ? "" : "   " + right.getStats()
+            );
+        }
+
+        int choice = readIntInInterval(
+                "\nChoice (1-" + actions.size() + "): ",
+                1, actions.size()
+        );
+        return actions.get(choice - 1);
+    }
 }
+

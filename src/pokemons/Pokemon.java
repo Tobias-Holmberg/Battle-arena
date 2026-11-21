@@ -9,10 +9,13 @@ public abstract class Pokemon {
 
     private final PokemonSpecies name;
     private final ElementType type;
+
     private final int maxHealth;
     private int currentHealth;
+
     private final int maxMana;
     private int currentMana;
+
     private final List<Action> actions = new ArrayList<>();
     private Defence activeDefence;
 
@@ -26,6 +29,7 @@ public abstract class Pokemon {
 
         addAction(new Attack("Base Attack", ElementType.NORMAL, 3, 0));
         addAction(new Defence("Base Defence", ElementType.NORMAL,  1.1, 0));
+
         addAction(new Heal(HealPotionType.SMALL));
         addAction(new Heal(HealPotionType.MEDIUM));
         addAction(new Heal(HealPotionType.LARGE));
@@ -118,7 +122,6 @@ public abstract class Pokemon {
         currentMana += mana;
         currentMana = Math.min(maxMana, currentMana);
     }
-
     public boolean isAlive(){
         return currentHealth > 0;
     }

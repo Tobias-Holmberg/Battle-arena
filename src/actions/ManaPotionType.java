@@ -15,14 +15,6 @@ public enum ManaPotionType {
         this.amountPotions = amountPotions;
     }
 
-    /*
-    public void usePotion(){
-        if(amount > 0){
-            amount--;
-        }
-    }*/
-
-
     public int getAmountPotions() {
         return amountPotions;
     }
