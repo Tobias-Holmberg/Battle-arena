@@ -1,11 +1,12 @@
 package game;
 
 import actions.Action;
-import actions.ActionType;
 import pokemons.Pokemon;
 
 import java.util.List;
 import java.util.Random;
+
+import static game.ActionFilter.getAvailableActions;
 
 public class RandomActionSelector implements ActionSelector {
 
@@ -17,10 +18,11 @@ public class RandomActionSelector implements ActionSelector {
 
     @Override
     public Action selectAction(Pokemon pokemon, boolean attackRequired) {
-        List<Action> actions = pokemon.getActions().stream()
-                .filter(action -> !attackRequired || action.getActionType() == ActionType.ATTACK)
-                .filter(action -> action.getManaCost() <= pokemon.getCurrentMana())
-                .toList();
+        List<Action> actions = getAvailableActions(pokemon, attackRequired);
+
+        if (actions.isEmpty()) {
+            throw new IllegalStateException("No available actions for " + pokemon.getName());
+        }
         int index = random.nextInt(actions.size());
         return actions.get(index);
     }
