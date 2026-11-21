@@ -12,8 +12,14 @@ public class Heal implements Action{
 
     @Override
     public String getDescription() {
-        return "Heal potion " + potion.toString() + " (" + getManaCost() + " mana)";
+        return "Heal potion " + potion;
     }
+
+    @Override
+    public String getStats() {
+        return "+HP: " + potion.getPotionVolume() + "   Mana: " + getManaCost();
+    }
+
 
     @Override
     public int getManaCost() {

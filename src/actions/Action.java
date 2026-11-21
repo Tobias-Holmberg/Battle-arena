@@ -6,6 +6,8 @@ public interface Action {
 
     String getDescription();
 
+    String getStats();
+
     int getManaCost();
 
     ActionType getActionType();

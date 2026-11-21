@@ -41,10 +41,12 @@ public class Attack implements Action{
 
     @Override
     public String getDescription() {
-        return "\t  " + name;
+        return type + " " + name;
     }
+
+    @Override
     public String getStats() {
-        return "Damage: " + damage + " Mana:" + manaCost;
+        return "Damage: " + damage + "   Mana: " + manaCost;
     }
 
     @Override
