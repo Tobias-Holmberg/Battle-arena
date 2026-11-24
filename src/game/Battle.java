@@ -102,7 +102,7 @@ public class Battle {
 
     // Find a random pokemon
     private void printBattleRandom(){
-        System.out.println("\nA wild" + ANSI_YELLOW + player2 + ANSI_RESET + "appeared!\n");
+        System.out.println("\nA wild" + ANSI_YELLOW + player2 + ANSI_RESET + " appeared!\n");
     }
 
     private void printPlayersStatus() {
