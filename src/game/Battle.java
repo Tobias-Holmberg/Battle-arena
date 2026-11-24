@@ -45,15 +45,20 @@ public class Battle {
             System.out.println(ANSI_RESET);
         }
 
+        printBattleEnd(round);
         return getBattleResultMessage(player1, player2, round);
     }
 
     private String getBattleResultMessage(Pokemon player1, Pokemon player2, int numRounds) {
         String result = player1.isAlive()
-                ? " has defeated "
-                : " has been defeated by ";
+                ? "WIN"
+                : "LOSS";
 
-        return player1 + result + player2 + " in " + numRounds + " rounds";
+        return String.format("%30s |%30s | %6s | %6d ",
+                player1.getName() + " (" + player1.getCurrentHealth() + " HP, " + player1.getCurrentMana() + " mana)",
+                player2.getName() + " (" + player2.getCurrentHealth() + " HP, " + player2.getCurrentMana() + " mana)",
+                result,
+                numRounds);
     }
 
     private void playTurn(Pokemon player, Pokemon enemy, ActionSelector selector) {
@@ -73,6 +78,14 @@ public class Battle {
     private void printBattleStart() {
         System.out.println("\nStarting the battle between " + ANSI_GREEN + player1 + ANSI_RESET
                 + " and " + ANSI_YELLOW + player2 + ANSI_RESET + "\n");
+    }
+
+    private void printBattleEnd(int numRounds) {
+            String result = player1.isAlive()
+                    ? " has defeated "
+                    : " has been defeated by ";
+        System.out.println("\n " + ANSI_GREEN + player1 + ANSI_RESET
+                + result + ANSI_YELLOW + player2 + ANSI_RESET + " in " + numRounds + " rounds\n");
     }
 
     private boolean executeAction(Action action, Pokemon player, Pokemon enemy) {

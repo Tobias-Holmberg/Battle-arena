@@ -1,5 +1,3 @@
-import actions.Action;
-import pokemons.Vaporeon;
 
 public class Main {
     public static void main(String[] args) {

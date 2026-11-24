@@ -99,16 +99,15 @@ public abstract class Pokemon {
 
     @Override
     public String toString(){
-        return "Pokemon " + getName() + " ("
+        return "Pokémon " + getName() + " ("
                 + getCurrentHealth() + " HP, "
                 + getCurrentMana() + " mana)";
     }
 
     public void addHP(int hp) {
        if (hp < 0) {
-            throw new IllegalArgumentException("Negative portion is not allowed");
+            throw new IllegalArgumentException("Negative potion is not allowed");
         }
-        //pokemon.addHP(-20);
 
         currentHealth += hp;
         currentHealth = Math.min(maxHealth, currentHealth);
@@ -116,7 +115,7 @@ public abstract class Pokemon {
 
     public void addMana(int mana) {
         if (mana < 0) {
-            throw new IllegalArgumentException("Negative portion is not allowed");
+            throw new IllegalArgumentException("Negative potion is not allowed");
         }
 
         currentMana += mana;

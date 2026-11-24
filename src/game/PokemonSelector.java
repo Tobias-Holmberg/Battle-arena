@@ -3,12 +3,11 @@ package game;
 import pokemons.ElementType;
 import pokemons.Pokemon;
 import pokemons.PokemonSpecies;
-import validator.InputHelper;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
+
 
 public class PokemonSelector {
     private final Random random;
@@ -21,6 +20,11 @@ public class PokemonSelector {
 
         ElementType pokemonType = choosePokemonType();
         List<PokemonSpecies> availablePokemonSpecies = getPokemonSpeciesByType(pokemonType);
+
+        if (availablePokemonSpecies.isEmpty()) {
+            System.out.println("No available Pokémons of this type");
+            return choosePokemon();
+        }
 
         if (availablePokemonSpecies.size() == 1) {
             return createPokemon(availablePokemonSpecies.get(0));

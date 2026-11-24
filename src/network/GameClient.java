@@ -24,7 +24,7 @@ public class GameClient {
 
             System.out.println("Connected to the server");
 
-            out.println("playerName = " + playerName + "; result = " + result);
+            out.format("%15s |%s%n", playerName, result);
 
             String response = in.readLine();
 

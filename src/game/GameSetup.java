@@ -3,17 +3,14 @@ package game;
 import pokemons.Pokemon;
 
 import java.util.Random;
-import java.util.Scanner;
 
 public class GameSetup {
 
-    private final Scanner scanner;
     private final PokemonSelector pokemonSelector;
     private final ActionSelector playerActionSelector;
     private final ActionSelector enemyActionSelector;
 
-    public GameSetup(Scanner scanner) {
-        this.scanner = scanner;
+    public GameSetup() {
         Random random = new Random();
         pokemonSelector = new PokemonSelector(random);
         playerActionSelector = new HumanActionSelector();
@@ -23,7 +20,7 @@ public class GameSetup {
     public Battle createBattle() {
         printHeader("* Select a Pokémon Type *");
         Pokemon player = pokemonSelector.choosePokemon();
-        printHeader("Next step is to choose a Pokémon-enemy");
+        printHeader("* Choose a Pokémon-enemy *");
         Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
         return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
     }
