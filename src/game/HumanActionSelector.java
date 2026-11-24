@@ -25,10 +25,9 @@ public class HumanActionSelector implements ActionSelector {
         return chooseAction(actions);
     }
 
-    // Player meny
     private ActionType chooseActionType(Pokemon player) {
         List<ActionType> actionTypesForCurrentMana = getAvailableActionTypesList(player);
-        System.out.println("What will " + player.getName() + " do? ");
+        System.out.println("Choose action type:");
 
         for (int i = 0; i < actionTypesForCurrentMana.size(); i++) {
             System.out.println((i + 1) + ". " + actionTypesForCurrentMana.get(i));
@@ -55,27 +54,27 @@ public class HumanActionSelector implements ActionSelector {
                 .toList();
     }
 
-//--------------------------------------------------------------------------------------------------------
-
-    // Skriver ut attack 1-4 bredvid varandra
+    // Skriver ut attacker 1-2 och sen 3-4 och sen 5
     public Action chooseAction(List<Action> actions) {
 
-        for (int i = 0; i < actions.size(); i += 4) {
-            // Name
-            for (int j = i; j < Math.min(i + 4, actions.size()); j++) {
+        for (int i = 0; i < actions.size(); i += 2) {
 
-                System.out.printf("%-37s", (j + 1) + ". " + actions.get(j).getDescription());
+            Action left = actions.get(i);
+
+            Action right = null;
+
+            if (i + 1 < actions.size()) {
+                right = actions.get(i + 1);
             }
+            System.out.printf("%-30s     %-30s%n", (i + 1) + ". " + left.getDescription(),
+                    right == null ? "" : (i + 2) + ". " + right.getDescription()
+            );
 
-            System.out.println();
-
-            // Stats
-            for (int j = i; j < Math.min(i + 4, actions.size()); j++) {
-
-                System.out.printf("%-55s", actions.get(j).getStats());
-            }
-            System.out.println("\n");
+            System.out.printf("%-30s     %-30s%n%n", "   " + left.getStats(),
+                    right == null ? "" : "   " + right.getStats()
+            );
         }
+
         int choice = readIntInInterval(
                 "\nChoice (1-" + actions.size() + "): ",
                 1, actions.size()
