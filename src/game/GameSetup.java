@@ -22,10 +22,11 @@ public class GameSetup {
 
     public Battle createBattle() {
         printHeader("* Select a Pokémon Type *");
-        Pokemon player = pokemonSelector.choosePokemon();
+        Pokemon player = pokemonSelector.choosePlayerPokemon();
         printHeader("Next step is to choose a Pokémon-enemy");
-        Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
-        return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
+        Pokemon enemy = pokemonSelector.selectRandomOrChoosePokemon();
+
+        return new Battle(player, enemy, playerActionSelector, enemyActionSelector, pokemonSelector.isRandomEnemy());
     }
 
     private void printHeader(String header) {
@@ -33,6 +34,3 @@ public class GameSetup {
         System.out.println("\n" + header + "\n");
     }
 }
-
-
-// Snygga till utskrift

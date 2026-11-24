@@ -10,15 +10,22 @@ public class Heal implements Action{
         this.potion = potion;
     }
 
+//-------------------------------------------------------------------------------------------------------
+
+    // Heal utskrift
     @Override
-    public String getDescription() {
-        return "Heal potion " + potion;
+    public String getDescription(){
+        return potion + " potion + " + potion.getPotionVolume() + "Hp";
+        //" Health Potion " + potion + " HP: " + potion.getPotionVolume();
+        //potion + " + HP : " + potion.getPotionVolume();
     }
 
     @Override
-    public String getStats() {
-        return "+HP: " + potion.getPotionVolume() + "   Mana: " + getManaCost();
+    public String getStats(){
+        return "\tCost: " + getManaCost() + " Mana";
     }
+
+//-------------------------------------------------------------------------------------------------------
 
 
     @Override

@@ -38,16 +38,25 @@ public class Attack implements Action{
         return ActionType.ATTACK;
     }
 
+//-------------------------------------------------------------------------------------------------------
 
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_BLUE = "\u001B[34m";
+    public static final String ANSI_RED = "\u001B[31m";
+
+    // Utskrift för attacker
     @Override
     public String getDescription() {
-        return type + " " + name;
+        return "\t    " + name;
     }
 
     @Override
     public String getStats() {
-        return "Damage: " + damage + "   Mana: " + manaCost;
+        return type + " | " + ANSI_RED + "Damage: " + damage + ANSI_RESET
+                + " | " + ANSI_BLUE + "Mana: " + manaCost +ANSI_RESET+ " |";
     }
+
+//-------------------------------------------------------------------------------------------------------
 
     @Override
     public boolean execute(Pokemon player) {

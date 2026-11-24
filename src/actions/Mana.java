@@ -11,7 +11,9 @@ public class Mana implements Action{
         manaPotionType = potion;
         potionAmount = potion.getAmountPotions();
     }
+//-------------------------------------------------------------------------------------------------------
 
+    // Mana Utskrift
     @Override
     public String getDescription() {
         return "Mana potion " + manaPotionType;
@@ -21,7 +23,9 @@ public class Mana implements Action{
     public String getStats() {
         return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: " + potionAmount;
     }
-  
+
+//-------------------------------------------------------------------------------------------------------
+
     @Override
     public int getManaCost(){
         return 0;
