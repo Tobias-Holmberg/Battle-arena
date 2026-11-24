@@ -25,9 +25,10 @@ public class HumanActionSelector implements ActionSelector {
         return chooseAction(actions);
     }
 
+    // Player meny
     private ActionType chooseActionType(Pokemon player) {
         List<ActionType> actionTypesForCurrentMana = getAvailableActionTypesList(player);
-        System.out.println("Choose action type:");
+        System.out.println("What will " + player.getName() + " do? ");
 
         for (int i = 0; i < actionTypesForCurrentMana.size(); i++) {
             System.out.println((i + 1) + ". " + actionTypesForCurrentMana.get(i));
