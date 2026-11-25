@@ -44,7 +44,7 @@ public class Attack implements Action{
     // Utskrift för attacker
     @Override
     public String getDescription() {
-        return "\t    " + name;
+        return name;
     }
 
     @Override

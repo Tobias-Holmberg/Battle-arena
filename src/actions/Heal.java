@@ -22,7 +22,7 @@ public class Heal implements Action{
 
     @Override
     public String getStats(){
-        return "\tCost: " + getManaCost() + " Mana";
+        return "Cost: " + getManaCost() + " Mana";
     }
 
 //-------------------------------------------------------------------------------------------------------

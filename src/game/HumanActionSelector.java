@@ -50,16 +50,18 @@ public class HumanActionSelector implements ActionSelector {
         for (int i = 0; i < actions.size(); i += 4) {
             // Name
             for (int j = i; j < Math.min(i + 4, actions.size()); j++) {
-
-                System.out.printf("%-37s", (j + 1) + ". " + actions.get(j).getDescription());
+                System.out.print(utils.TextFormatter.center(
+                        (j + 1) + ".  " + actions.get(j).getDescription(), 37));
+                //System.out.printf("%-37s", (j + 1) + ". " + actions.get(j).getDescription());
             }
 
             System.out.println();
 
             // Stats
             for (int j = i; j < Math.min(i + 4, actions.size()); j++) {
-
-                System.out.printf("%-55s", actions.get(j).getStats());
+                System.out.print(utils.TextFormatter.center(
+                        actions.get(j).getStats(), 37));
+                //System.out.printf("%-55s", actions.get(j).getStats());
             }
             System.out.println("\n");
         }
