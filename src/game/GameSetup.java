@@ -19,7 +19,7 @@ public class GameSetup {
 
     public Battle createBattle() {
         printHeader("* Select a Pokémon Type *");
-        Pokemon player = pokemonSelector.choosePokemon();
+        Pokemon player = pokemonSelector.choosePlayerPokemon();
         printHeader("* Choose a Pokémon-enemy *");
         Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
         return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
@@ -30,6 +30,3 @@ public class GameSetup {
         System.out.println("\n" + header + "\n");
     }
 }
-
-
-// Snygga till utskrift

@@ -3,12 +3,9 @@ package game;
 import actions.Action;
 import actions.ActionType;
 import pokemons.Pokemon;
+import static utils.AnsiColours.*;
 
 public class Battle {
-    public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_GREEN = " \u001B[32m";
-    public static final String ANSI_YELLOW = " \u001B[33m";
-
     private final int numActionsPerTurn = 2;
     private final Pokemon player1;
     private final Pokemon player2;
@@ -65,12 +62,17 @@ public class Battle {
         boolean hasAttacked = false;
 
         for (int i = 0; i < numActionsPerTurn && enemy.isAlive(); i++) {
+
             boolean attackRequired = (i == 1 && !hasAttacked);
+
             Action action = selector.selectAction(player, attackRequired);
+
             boolean executed = executeAction(action, player, enemy);
+
             if (executed && action.getActionType() == ActionType.ATTACK) {
                 hasAttacked = true;
             }
+
             printPlayersStatus(player, enemy);
         }
     }

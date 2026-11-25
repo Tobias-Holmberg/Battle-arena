@@ -35,7 +35,7 @@ public class HumanActionSelector implements ActionSelector {
                         .anyMatch(action -> action.getActionType() == actionType))
                 .toList();
 
-        System.out.println("Choose action type:");
+        System.out.println("What will " + pokemon.getName() + " do? ");
 
         for (int i = 0; i < availableActionTypes.size(); i++) {
             System.out.println((i + 1) + ". " + availableActionTypes.get(i));
@@ -48,7 +48,7 @@ public class HumanActionSelector implements ActionSelector {
     // Skriver ut attacker 1-2 och sen 3-4 och sen 5
     public Action chooseAction(List<Action> actions) {
 
-        for (int i = 0; i < actions.size(); i += 2) {
+        for (int i = 0; i < actions.size(); i += 4) {
 
             Action left = actions.get(i);
 

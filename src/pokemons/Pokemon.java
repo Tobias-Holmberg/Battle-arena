@@ -5,6 +5,8 @@ import actions.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static utils.AnsiColours.*;
+
 public abstract class Pokemon {
 
     private final PokemonSpecies name;
@@ -99,9 +101,9 @@ public abstract class Pokemon {
 
     @Override
     public String toString(){
-        return "Pokémon " + getName() + " ("
-                + getCurrentHealth() + " HP, "
-                + getCurrentMana() + " mana)";
+        return getName() + ANSI_RESET
+                + " |" + ANSI_GREEN + "HP: " + getCurrentHealth() + ANSI_RESET
+                + " | " + ANSI_BLUE +"Mana: " + getCurrentMana() + ANSI_RESET + " |";
     }
 
     public void addHP(int hp) {

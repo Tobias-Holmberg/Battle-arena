@@ -16,22 +16,24 @@ public class PokemonSelector {
         this.random = random;
     }
 
-    public Pokemon choosePokemon() {
+    public Pokemon choosePlayerPokemon() {
 
         ElementType pokemonType = choosePokemonType();
         List<PokemonSpecies> availablePokemonSpecies = getPokemonSpeciesByType(pokemonType);
 
         if (availablePokemonSpecies.isEmpty()) {
             System.out.println("No available Pokémons of this type");
-            return choosePokemon();
+            return choosePlayerPokemon();
         }
 
         if (availablePokemonSpecies.size() == 1) {
-            return createPokemon(availablePokemonSpecies.get(0));
+            return availablePokemonSpecies.get(0).create();
         }
 
         PokemonSpecies selectedSpecies = choosePokemonSpecies(availablePokemonSpecies);
-        return createPokemon(selectedSpecies);
+        Pokemon pokemon = selectedSpecies.create();
+        System.out.println("\nYou chose the " + pokemon + "\n");
+        return pokemon;
     }
 
     //
@@ -42,7 +44,7 @@ public class PokemonSelector {
         int choice = validator.InputHelper.readIntInInterval("Choice: ",1, 2);
 
         if (choice == 1) {
-            return choosePokemon();
+            return choosePlayerPokemon();
         } else {
             return getRandomPokemon();
         }
@@ -51,7 +53,9 @@ public class PokemonSelector {
     //
     private Pokemon getRandomPokemon() {
         int index = random.nextInt(PokemonSpecies.values().length);
-        return createPokemon(PokemonSpecies.values()[index]);
+        Pokemon pokemon = PokemonSpecies.values()[index].create();
+        System.out.println("\nA wild" + pokemon  + " appeared!\n");
+        return pokemon;
     }
 
     // Method displays Pokémon element
@@ -78,7 +82,11 @@ public class PokemonSelector {
 
     //
     private PokemonSpecies choosePokemonSpecies(List<PokemonSpecies> speciesList) {
-        System.out.println("Choose your Pokémon:");
+        if (speciesList.isEmpty()) {
+            throw new IllegalArgumentException("Empty Pokémon species list.");
+        }
+
+        System.out.println("\nChoose your " + speciesList.get(0).getType() + " Pokémon!");
 
         for (int i = 0; i < speciesList.size(); i++) {
             System.out.println((i + 1) + ". " + speciesList.get(i));
@@ -86,16 +94,6 @@ public class PokemonSelector {
 
         int choice = validator.InputHelper.readIntInInterval("Choice: ",1, speciesList.size());
         return speciesList.get(choice - 1);
-    }
-
-    // Ändra denna
-    private Pokemon createPokemon(PokemonSpecies pokemonSpecies) {
-
-        Pokemon pokemon = pokemonSpecies.create();
-
-        System.out.println(pokemon);
-
-        return pokemon;
     }
 
 }

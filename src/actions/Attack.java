@@ -2,6 +2,7 @@ package actions;
 
 import pokemons.Pokemon;
 import pokemons.ElementType;
+import static utils.AnsiColours.*;
 
 public class Attack implements Action{
     private final String name;
@@ -41,12 +42,13 @@ public class Attack implements Action{
 
     @Override
     public String getDescription() {
-        return type + " " + name;
+        return "\t   " + name;
     }
 
     @Override
     public String getStats() {
-        return "Damage: " + damage + "   Mana: " + manaCost;
+        return type + " | " + ANSI_RED + "Damage: " + damage + ANSI_RESET
+                + " | " + ANSI_BLUE + "Mana: " + manaCost +ANSI_RESET+ " |";
     }
 
     @Override
