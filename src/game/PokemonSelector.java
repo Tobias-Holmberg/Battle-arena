@@ -10,7 +10,9 @@ import java.util.Random;
 
 
 public class PokemonSelector {
+
     private final Random random;
+    private boolean randomEnemy;
 
     public PokemonSelector(Random random) {
         this.random = random;
@@ -35,8 +37,7 @@ public class PokemonSelector {
         System.out.println("\nYou chose the " + pokemon + "\n");
         return pokemon;
     }
-
-    //
+  
     public Pokemon chooseEnemyPokemon() {
         System.out.println("1. Choose enemy Pokémon");
         System.out.println("2. Random enemy Pokémon");
@@ -49,7 +50,7 @@ public class PokemonSelector {
             return getRandomPokemon();
         }
     }
-
+  
     //
     private Pokemon getRandomPokemon() {
         int index = random.nextInt(PokemonSpecies.values().length);
@@ -73,7 +74,6 @@ public class PokemonSelector {
         return validator.InputHelper.chooseElementType("\nEnter type: ");
     }
 
-    //
     private List<PokemonSpecies> getPokemonSpeciesByType(ElementType type) {
         return Arrays.stream(PokemonSpecies.values())
                 .filter(pokemonSpecies -> pokemonSpecies.getType() == type)
@@ -97,3 +97,4 @@ public class PokemonSelector {
     }
 
 }
+

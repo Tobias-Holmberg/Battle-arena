@@ -2,7 +2,6 @@ package game;
 
 import pokemons.Bulbasaur;
 import pokemons.Charmander;
-import pokemons.Cubone;
 import pokemons.Pokemon;
 
 import java.util.Random;
@@ -18,7 +17,7 @@ public class Test {
 
         ActionSelector playerSelector = new HumanActionSelector();
         ActionSelector enemySelector = new RandomActionSelector(random);
-        Battle battle = new Battle(player, enemy, playerSelector, enemySelector);
+        Battle battle = new Battle(player, enemy, playerSelector, enemySelector, true);
         System.out.println(battle.fightToTheDeath());
         scanner.close();
     }

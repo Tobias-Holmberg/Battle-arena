@@ -39,17 +39,21 @@ public class Attack implements Action{
         return ActionType.ATTACK;
     }
 
+//-------------------------------------------------------------------------------------------------------
 
+    // Utskrift för attacker
     @Override
     public String getDescription() {
-        return "\t   " + name;
+        return "\t    " + name;
     }
 
     @Override
     public String getStats() {
         return type + " | " + ANSI_RED + "Damage: " + damage + ANSI_RESET
-                + " | " + ANSI_BLUE + "Mana: " + manaCost +ANSI_RESET+ " |";
+                + " | " + ANSI_BLUE + "Mana: " + manaCost + ANSI_RESET + " |";
     }
+
+//-------------------------------------------------------------------------------------------------------
 
     @Override
     public boolean execute(Pokemon player) {
@@ -68,21 +72,21 @@ public class Attack implements Action{
             return false;
         }
 
-        System.out.println("Pokemon " + player.getName() + " attacks Pokemon " + target.getName()
+        System.out.println("Pokémon " + player.getName() + " attacks Pokémon " + target.getName()
                 + " with " + getDescription());
 
         double effectivenessMultiplier = ElementEffectiveness.getMultiplier(type, target.getType());
         int actualDamage = (int) (damage * effectivenessMultiplier);
 
         showEffectivenessMessage(type, target.getType(), damage, actualDamage,
-                "attack", "pokemon type");
+                "attack", "Pokémon type");
         System.out.println("Actual damage is " + actualDamage + " HP");
 
         if (target.getActiveDefence() != null) {
             int expectedDamage = (int) (actualDamage / target.getActiveDefence().getDamageReductionFactor());
             actualDamage = target.getActiveDefence().reduceDamage(actualDamage, type);
 
-            System.out.println("\nPokemon " + target.getName() + " defends with "
+            System.out.println("\nPokémon " + target.getName() + " defends with "
                     + target.getActiveDefence().getDescription() + " reducing actual damage to "
                     + actualDamage + " HP.");
 
