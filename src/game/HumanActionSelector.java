@@ -6,7 +6,7 @@ import pokemons.Pokemon;
 
 import java.util.Arrays;
 import java.util.List;
-
+import static game.ActionFilter.getAvailableActions;
 import static validator.InputHelper.readIntInInterval;
 
 public class HumanActionSelector implements ActionSelector {
@@ -20,7 +20,9 @@ public class HumanActionSelector implements ActionSelector {
                 ? ActionType.ATTACK
                 : chooseActionType(pokemon);
 
-        List<Action> actions = getAvailableActions(pokemon, actionType);
+        List<Action> actions = getAvailableActions(pokemon, attackRequired).stream()
+                .filter(action -> action.getActionType() == actionType)
+                .toList();
 
         return chooseAction(actions);
     }

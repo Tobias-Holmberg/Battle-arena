@@ -11,27 +11,18 @@ public class Battle {
     private final Pokemon player2;
     private final ActionSelector player1Selector;
     private final ActionSelector player2Selector;
-    private final Boolean randomEnemy;
 
     public Battle(Pokemon player1, Pokemon player2,
-                  ActionSelector player1Selector,
-                  ActionSelector player2Selector,
-                  boolean randomEnemy) {
-
+                  ActionSelector player1Selector, ActionSelector player2Selector) {
         this.player1 = player1;
         this.player2 = player2;
         this.player1Selector = player1Selector;
         this.player2Selector = player2Selector;
-        this.randomEnemy = randomEnemy;
     }
 
     // can be improved
     public String fightToTheDeath() {
-
-        // Kollar om det är random eller vald pokemon som enemy
-        if (randomEnemy) { printBattleRandom();}
-        else { printBattleStart();}
-
+        printBattleStart();
         int round = 0;
 
         while (player1.isAlive() && player2.isAlive()) {
@@ -86,12 +77,16 @@ public class Battle {
         }
     }
 
+    private void printBattleStart() {
+        System.out.println("\nStarting the battle between " + ANSI_GREEN + player1 + ANSI_RESET
+                + " and " + ANSI_YELLOW + player2 + ANSI_RESET + "\n");
+    }
 
     private void printBattleEnd(int numRounds) {
-            String result = player1.isAlive()
-                    ? " has defeated "
-                    : " has been defeated by ";
-        System.out.println("\n " + ANSI_GREEN + player1 + ANSI_RESET
+        String result = player1.isAlive()
+                ? " has defeated "
+                : " has been defeated by ";
+        System.out.println("\n" + ANSI_GREEN + player1 + ANSI_RESET
                 + result + ANSI_YELLOW + player2 + ANSI_RESET + " in " + numRounds + " rounds\n");
     }
 
@@ -103,24 +98,9 @@ public class Battle {
         }
     }
 
-//-----------------------------------------------------------------------------------------------------------------
-    // Print methods for live battle
-
-    // Choose a pokemon
-    private void printBattleStart(){
-        System.out.println("\nYou choose" + ANSI_YELLOW + player2 + ANSI_RESET + "\nStarting the battle....\n");
-    }
-
-    // Find a random pokemon
-    private void printBattleRandom(){
-        System.out.println("\nA wild" + ANSI_YELLOW + player2 + ANSI_RESET + " appeared!\n");
-    }
-
-    private void printPlayersStatus() {
-
-    }
-
     private void printPlayersStatus(Pokemon player, Pokemon enemy) {
         System.out.println(player + " vs " + enemy + "\n");
     }
+
+
 }

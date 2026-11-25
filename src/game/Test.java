@@ -17,7 +17,7 @@ public class Test {
 
         ActionSelector playerSelector = new HumanActionSelector();
         ActionSelector enemySelector = new RandomActionSelector(random);
-        Battle battle = new Battle(player, enemy, playerSelector, enemySelector, true);
+        Battle battle = new Battle(player, enemy, playerSelector, enemySelector);
         System.out.println(battle.fightToTheDeath());
         scanner.close();
     }

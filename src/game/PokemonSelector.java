@@ -55,7 +55,7 @@ public class PokemonSelector {
     private Pokemon getRandomPokemon() {
         int index = random.nextInt(PokemonSpecies.values().length);
         Pokemon pokemon = PokemonSpecies.values()[index].create();
-        System.out.println("\nA wild" + pokemon  + " appeared!\n");
+        System.out.println("\nA wild " + pokemon  + " appeared!\n");
         return pokemon;
     }
 
