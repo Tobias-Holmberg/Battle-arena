@@ -41,4 +41,16 @@ public class InputHelper {
             }
         }
     }
+
+    public static String readUserName(String prompt, int maxLength) {
+        String name;
+        while (true) {
+            System.out.print(prompt + " (<= " + maxLength + " char): ");
+            name = scanner.nextLine().trim();
+            if (!name.isBlank() && name.length() <= maxLength) {
+                return name;
+            }
+            System.out.println("Only non-empty names, max " + maxLength + " char are allowed, try again.");
+        }
+    }
 }

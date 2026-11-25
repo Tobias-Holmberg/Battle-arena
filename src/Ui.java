@@ -1,13 +1,11 @@
 import game.Battle;
 import game.GameRunner;
 import game.GameSetup;
-import java.util.Scanner;
+import network.GameServer;
+
+import java.io.*;
 
 public class Ui {
-
-    static Scanner userInput = new Scanner(System.in);
-
-//-----------------------------------------------------------------------------------------------
 
     private void printMainMenu() {
         System.out.println("\n⚔️ Welcome, Trainer, to the Battle Arena! ⚔️\n");
@@ -34,13 +32,30 @@ public class Ui {
     }
 
     private void startNewGame() {
-        GameSetup gameSetup = new GameSetup(userInput);
+        String playerName = validator.InputHelper.readUserName("Enter name", 15);
+        GameSetup gameSetup = new GameSetup();
         Battle battle = gameSetup.createBattle();
-        GameRunner gameRunner = new GameRunner();
+        GameRunner gameRunner = new GameRunner(playerName);
         gameRunner.run(battle);
     }
 
     private void showResults() {
+        if (!GameServer.hasMatchResults()) {
+            System.out.println("No match results available yet.");
+            return;
+        }
 
+        try (BufferedReader in = new BufferedReader(new FileReader(GameServer.HISTORY_FILENAME))) {
+            String line;
+
+            while ((line = in.readLine()) != null) {
+                System.out.println(line);
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("No history file found.");
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading the history file: " + e.getMessage());
+        }
     }
 }

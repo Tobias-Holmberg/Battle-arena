@@ -17,7 +17,7 @@ public enum PokemonSpecies {
     KOFFING(ElementType.POISON, Koffing::new),              //Poison
     MACHAMP(ElementType.FIGHTING, Machamp::new),            //Fighter
     MEW (ElementType.PSYCHIC, Mew::new),                    //Psychic
-    PIDGEY(ElementType.PSYCHIC, Pidgey::new),               //Flying
+    PIDGEY(ElementType.FLYING, Pidgey::new),               //Flying
     PINSIR(ElementType.BUG, Pinsir::new),                   //Bug
     SANDSHREW(ElementType.GROUND, Sandshrew::new),          //Ground
     STEELIX(ElementType.STEEL, Steelix::new),               //Steel

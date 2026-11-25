@@ -3,12 +3,9 @@ package game;
 import actions.Action;
 import actions.ActionType;
 import pokemons.Pokemon;
+import static utils.AnsiColours.*;
 
 public class Battle {
-    public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_GREEN = " \u001B[32m";
-    public static final String ANSI_YELLOW = " \u001B[33m";
-
     private final int numActionsPerTurn = 2;
     private final Pokemon player1;
     private final Pokemon player2;
@@ -54,15 +51,20 @@ public class Battle {
             System.out.println(ANSI_RESET);
         }
 
+        printBattleEnd(round);
         return getBattleResultMessage(player1, player2, round);
     }
 
     private String getBattleResultMessage(Pokemon player1, Pokemon player2, int numRounds) {
         String result = player1.isAlive()
-                ? " has defeated "
-                : " has been defeated by ";
+                ? "WIN"
+                : "LOSS";
 
-        return player1 + result + player2 + " in " + numRounds + " rounds";
+        return String.format("%30s |%30s | %6s | %6d ",
+                player1.getName() + " (" + player1.getCurrentHealth() + " HP, " + player1.getCurrentMana() + " mana)",
+                player2.getName() + " (" + player2.getCurrentHealth() + " HP, " + player2.getCurrentMana() + " mana)",
+                result,
+                numRounds);
     }
 
     private void playTurn(Pokemon player, Pokemon enemy, ActionSelector selector) {
@@ -79,10 +81,19 @@ public class Battle {
             if (executed && action.getActionType() == ActionType.ATTACK) {
                 hasAttacked = true;
             }
+
             printPlayersStatus(player, enemy);
         }
     }
 
+
+    private void printBattleEnd(int numRounds) {
+            String result = player1.isAlive()
+                    ? " has defeated "
+                    : " has been defeated by ";
+        System.out.println("\n " + ANSI_GREEN + player1 + ANSI_RESET
+                + result + ANSI_YELLOW + player2 + ANSI_RESET + " in " + numRounds + " rounds\n");
+    }
 
     private boolean executeAction(Action action, Pokemon player, Pokemon enemy) {
         if (action.getActionType().isRequiresTarget()) {

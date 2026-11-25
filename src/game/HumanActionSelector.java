@@ -25,34 +25,21 @@ public class HumanActionSelector implements ActionSelector {
         return chooseAction(actions);
     }
 
-    // Player meny
-    private ActionType chooseActionType(Pokemon player) {
-        List<ActionType> actionTypesForCurrentMana = getAvailableActionTypesList(player);
-        System.out.println("What will " + player.getName() + " do? ");
+    private ActionType chooseActionType(Pokemon pokemon) {
+        List<Action> availableActions = getAvailableActions(pokemon, false);
+        List<ActionType> availableActionTypes = Arrays.stream(ActionType.values())
+                .filter(actionType -> availableActions.stream()
+                        .anyMatch(action -> action.getActionType() == actionType))
+                .toList();
 
-        for (int i = 0; i < actionTypesForCurrentMana.size(); i++) {
-            System.out.println((i + 1) + ". " + actionTypesForCurrentMana.get(i));
+        System.out.println("What will " + pokemon.getName() + " do? ");
+
+        for (int i = 0; i < availableActionTypes.size(); i++) {
+            System.out.println((i + 1) + ". " + availableActionTypes.get(i));
         }
-        int choice = readIntInInterval("\nChoice (1-" + actionTypesForCurrentMana.size() + "): ",
-                1, actionTypesForCurrentMana.size());
-        return actionTypesForCurrentMana.get(choice - 1);
-    }
-
-    private List<ActionType> getAvailableActionTypesList(Pokemon player) {
-        return Arrays.stream(ActionType.values())
-                .filter(actionType -> !getAvailableActions(player, actionType).isEmpty())
-                .filter(actionType -> actionType != ActionType.HEAL ||
-                        (player.getCurrentHealth() < player.getMaxHealth()))
-                .filter(actionType -> actionType != ActionType.MANA ||
-                        (player.getCurrentMana() < player.getMaxMana()))
-                .toList();
-    }
-
-    private List<Action> getAvailableActions(Pokemon pokemon, ActionType actionType) {
-        return pokemon.getActions().stream()
-                .filter(action -> action.getActionType() == actionType)
-                .filter(action -> action.getManaCost() <= pokemon.getCurrentMana())
-                .toList();
+        int choice = readIntInInterval("\nChoice (1-" + availableActionTypes.size() + "): ",
+                1, availableActionTypes.size());
+        return availableActionTypes.get(choice - 1);
     }
 
     // Skriver ut attack 1-4 bredvid varandra

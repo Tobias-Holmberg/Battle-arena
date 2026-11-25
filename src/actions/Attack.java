@@ -2,6 +2,7 @@ package actions;
 
 import pokemons.Pokemon;
 import pokemons.ElementType;
+import static utils.AnsiColours.*;
 
 public class Attack implements Action{
     private final String name;
@@ -40,10 +41,6 @@ public class Attack implements Action{
 
 //-------------------------------------------------------------------------------------------------------
 
-    public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_BLUE = "\u001B[34m";
-    public static final String ANSI_RED = "\u001B[31m";
-
     // Utskrift för attacker
     @Override
     public String getDescription() {
@@ -53,7 +50,7 @@ public class Attack implements Action{
     @Override
     public String getStats() {
         return type + " | " + ANSI_RED + "Damage: " + damage + ANSI_RESET
-                + " | " + ANSI_BLUE + "Mana: " + manaCost +ANSI_RESET+ " |";
+                + " | " + ANSI_BLUE + "Mana: " + manaCost + ANSI_RESET + " |";
     }
 
 //-------------------------------------------------------------------------------------------------------
@@ -75,21 +72,21 @@ public class Attack implements Action{
             return false;
         }
 
-        System.out.println("Pokemon " + player.getName() + " attacks Pokemon " + target.getName()
+        System.out.println("Pokémon " + player.getName() + " attacks Pokémon " + target.getName()
                 + " with " + getDescription());
 
         double effectivenessMultiplier = ElementEffectiveness.getMultiplier(type, target.getType());
         int actualDamage = (int) (damage * effectivenessMultiplier);
 
         showEffectivenessMessage(type, target.getType(), damage, actualDamage,
-                "attack", "pokemon type");
+                "attack", "Pokémon type");
         System.out.println("Actual damage is " + actualDamage + " HP");
 
         if (target.getActiveDefence() != null) {
             int expectedDamage = (int) (actualDamage / target.getActiveDefence().getDamageReductionFactor());
             actualDamage = target.getActiveDefence().reduceDamage(actualDamage, type);
 
-            System.out.println("\nPokemon " + target.getName() + " defends with "
+            System.out.println("\nPokémon " + target.getName() + " defends with "
                     + target.getActiveDefence().getDescription() + " reducing actual damage to "
                     + actualDamage + " HP.");
 

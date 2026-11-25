@@ -5,6 +5,8 @@ import actions.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static utils.AnsiColours.*;
+
 public abstract class Pokemon {
 
     private final PokemonSpecies name;
@@ -27,7 +29,7 @@ public abstract class Pokemon {
         currentHealth = maxHealth;
         currentMana = maxMana;
 
-        //addAction(new Attack("Base Attack", ElementType.NORMAL, 3, 0));
+        addAction(new Attack("Base Attack", ElementType.NORMAL, 3, 0));
         addAction(new Defence("Base Defence", ElementType.NORMAL,  1.1, 0));
 
         addAction(new Heal(HealPotionType.SMALL));
@@ -97,11 +99,17 @@ public abstract class Pokemon {
         activeDefence = defence;
     }
 
+    @Override
+    public String toString(){
+        return getName() + ANSI_RESET
+                + " |" + ANSI_GREEN + "HP: " + getCurrentHealth() + ANSI_RESET
+                + " | " + ANSI_BLUE +"Mana: " + getCurrentMana() + ANSI_RESET + " |";
+    }
+
     public void addHP(int hp) {
        if (hp < 0) {
-            throw new IllegalArgumentException("Negative portion is not allowed");
+            throw new IllegalArgumentException("Negative potion is not allowed");
         }
-        //pokemon.addHP(-20);
 
         currentHealth += hp;
         currentHealth = Math.min(maxHealth, currentHealth);
@@ -109,7 +117,7 @@ public abstract class Pokemon {
 
     public void addMana(int mana) {
         if (mana < 0) {
-            throw new IllegalArgumentException("Negative portion is not allowed");
+            throw new IllegalArgumentException("Negative potion is not allowed");
         }
 
         currentMana += mana;
@@ -117,18 +125,5 @@ public abstract class Pokemon {
     }
     public boolean isAlive(){
         return currentHealth > 0;
-    }
-
-
-//--------------------------------------------------------------------------------------------------
-    public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_GREEN = " \u001B[32m";
-    public static final String ANSI_BLUE = "\u001B[34m";
-
-    @Override
-    public String toString(){
-        return getName() + ANSI_RESET
-                + " |" + ANSI_GREEN + "HP: " + getCurrentHealth() + ANSI_RESET
-                + " | " + ANSI_BLUE +"Mana: " + getCurrentMana() + ANSI_RESET + " |";
     }
 }
