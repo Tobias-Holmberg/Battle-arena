@@ -19,7 +19,7 @@ public class Ui {
 
         while (running) {
             printMainMenu();
-            int input = validator.InputHelper.readIntInInterval("\nEnter your choice: ",
+            int input = validator.InputHelper.readIntInInterval("Enter your choice: ",
                     1, 3);
 
             switch (input) {
@@ -32,7 +32,7 @@ public class Ui {
     }
 
     private void startNewGame() {
-        String playerName = validator.InputHelper.readUserName("Enter name", 15);
+        String playerName = validator.InputHelper.readUserName("\nEnter your name", 15);
         GameSetup gameSetup = new GameSetup();
         Battle battle = gameSetup.createBattle();
         GameRunner gameRunner = new GameRunner(playerName);

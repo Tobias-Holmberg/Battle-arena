@@ -27,8 +27,7 @@ public class Battle {
 
         while (player1.isAlive() && player2.isAlive()) {
             round++;
-            System.out.println("-----------------------------------------------------------------------------");
-            System.out.println("Round " + round + "\n" + ANSI_GREEN);
+            printRoundInfo(round);
 
             playTurn(player1, player2, player1Selector);
 
@@ -36,14 +35,17 @@ public class Battle {
                 System.out.println(ANSI_RESET);
                 break;
             }
-            System.out.println(ANSI_YELLOW);
 
             playTurn(player2, player1, player2Selector);
-            System.out.println(ANSI_RESET);
         }
 
         printBattleEnd(round);
         return getBattleResultMessage(player1, player2, round);
+    }
+
+    private static void printRoundInfo(int round) {
+        System.out.println("-----------------------------------------------------------------------------");
+        System.out.println(ANSI_GREEN + "Round " + round + ANSI_RESET + "\n");
     }
 
     private String getBattleResultMessage(Pokemon player1, Pokemon player2, int numRounds) {
@@ -78,16 +80,14 @@ public class Battle {
     }
 
     private void printBattleStart() {
-        System.out.println("\nStarting the battle between " + ANSI_GREEN + player1 + ANSI_RESET
-                + " and " + ANSI_YELLOW + player2 + ANSI_RESET + "\n");
+        System.out.println("\nStarting the battle between " + player1 + " and " + player2 + "\n");
     }
 
     private void printBattleEnd(int numRounds) {
         String result = player1.isAlive()
                 ? " has defeated "
                 : " has been defeated by ";
-        System.out.println("\n" + ANSI_GREEN + player1 + ANSI_RESET
-                + result + ANSI_YELLOW + player2 + ANSI_RESET + " in " + numRounds + " rounds\n");
+        System.out.println("\n" + player1 + result + player2  + " in " + numRounds + " rounds\n");
     }
 
     private boolean executeAction(Action action, Pokemon player, Pokemon enemy) {

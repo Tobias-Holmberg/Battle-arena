@@ -34,7 +34,7 @@ public class HumanActionSelector implements ActionSelector {
                         .anyMatch(action -> action.getActionType() == actionType))
                 .toList();
 
-        System.out.println("What will " + pokemon.getName() + " do? ");
+        System.out.println("What will " + pokemon.getColouredName() + " do? ");
 
         for (int i = 0; i < availableActionTypes.size(); i++) {
             System.out.println((i + 1) + ". " + availableActionTypes.get(i));

@@ -2,6 +2,8 @@ package actions;
 
 import pokemons.Pokemon;
 
+import static utils.AnsiColours.*;
+
 public class Heal implements Action{
 
     private final HealPotionType potion;
@@ -15,14 +17,14 @@ public class Heal implements Action{
     // Heal utskrift
     @Override
     public String getDescription(){
-        return potion + " potion + " + potion.getPotionVolume() + "Hp";
+        return ANSI_GREEN + potion + " potion +" + potion.getPotionVolume() + " HP" + ANSI_RESET;
         //" Health Potion " + potion + " HP: " + potion.getPotionVolume();
         //potion + " + HP : " + potion.getPotionVolume();
     }
 
     @Override
     public String getStats(){
-        return "Cost: " + getManaCost() + " Mana";
+        return "Cost: " + ANSI_BLUE + getManaCost() + " Mana" + ANSI_RESET;
     }
 
 //-------------------------------------------------------------------------------------------------------
@@ -50,7 +52,7 @@ public class Heal implements Action{
         }
 
         if (player.getCurrentHealth() == player.getMaxHealth()) {
-            System.out.println("Pokémon " + player.getName() + " already has full health.");
+            System.out.println("Pokémon " + player.getColouredName() + " already has full health.");
             return false;
         }
 
@@ -60,7 +62,8 @@ public class Heal implements Action{
         }
 
         player.addHP(potion.getPotionVolume());
-        System.out.println("Pokemon " + player.getName() + " heals itself using a " + potion + " potion.");
+        System.out.println("Pokemon " + player.getColouredName() + " heals itself using a "
+                + getDescription() + ".");
         return true;
     }
 }

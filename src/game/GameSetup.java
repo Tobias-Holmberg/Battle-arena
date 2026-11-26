@@ -4,6 +4,9 @@ import pokemons.Pokemon;
 
 import java.util.Random;
 
+import static utils.AnsiColours.ANSI_CYAN;
+import static utils.AnsiColours.ANSI_YELLOW;
+
 public class GameSetup {
 
     private final PokemonSelector pokemonSelector;
@@ -18,15 +21,17 @@ public class GameSetup {
     }
 
     public Battle createBattle() {
-        printHeader("* Select a Pokémon Type *");
-        Pokemon player = pokemonSelector.choosePlayerPokemon();
+        printHeader("* Select your Pokémon Type *");
+        Pokemon player = pokemonSelector.choosePlayerPokemon(ANSI_CYAN);
+
         printHeader("* Choose a Pokémon-enemy *");
-        Pokemon enemy = pokemonSelector.chooseEnemyPokemon();
+        Pokemon enemy = pokemonSelector.chooseEnemyPokemon(ANSI_YELLOW);
+
         return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
     }
 
     private void printHeader(String header) {
-        System.out.println("------------------------------------------------------------------------------------");
-        System.out.println("\n" + header + "\n");
+        System.out.println("\n------------------------------------------------------------------------------------");
+        System.out.println(header + "\n");
     }
 }

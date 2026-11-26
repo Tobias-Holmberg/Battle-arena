@@ -44,7 +44,7 @@ public class Attack implements Action{
     // Utskrift för attacker
     @Override
     public String getDescription() {
-        return name;
+        return ANSI_RED + name + ANSI_RESET;
     }
 
     @Override
@@ -72,7 +72,7 @@ public class Attack implements Action{
             return false;
         }
 
-        System.out.println("Pokémon " + player.getName() + " attacks Pokémon " + target.getName()
+        System.out.println("Pokémon " + player.getColouredName() + " attacks Pokémon " + target.getColouredName()
                 + " with " + getDescription());
 
         double effectivenessMultiplier = ElementEffectiveness.getMultiplier(type, target.getType());
@@ -80,15 +80,15 @@ public class Attack implements Action{
 
         showEffectivenessMessage(type, target.getType(), damage, actualDamage,
                 "attack", "Pokémon type");
-        System.out.println("Actual damage is " + actualDamage + " HP");
+        System.out.println("Actual damage is " + ANSI_RED + actualDamage + " HP" + ANSI_RESET + ".");
 
         if (target.getActiveDefence() != null) {
             int expectedDamage = (int) (actualDamage / target.getActiveDefence().getDamageReductionFactor());
             actualDamage = target.getActiveDefence().reduceDamage(actualDamage, type);
 
-            System.out.println("\nPokémon " + target.getName() + " defends with "
+            System.out.println("\nPokémon " + target.getColouredName() + " defends with "
                     + target.getActiveDefence().getDescription() + " reducing actual damage to "
-                    + actualDamage + " HP.");
+                    + ANSI_RED + actualDamage + " HP" + ANSI_RESET + ".");
 
             showEffectivenessMessage(target.getActiveDefence().getType(), type,
                     -expectedDamage, -actualDamage, "defence", "attack type");
