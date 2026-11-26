@@ -72,7 +72,7 @@ public class Attack implements Action{
             return false;
         }
 
-        System.out.println("Pokémon " + player.getColouredName() + " attacks Pokémon " + target.getColouredName()
+        System.out.println(player.getColouredName() + " attacks " + target.getColouredName()
                 + " with " + getDescription());
 
         double effectivenessMultiplier = ElementEffectiveness.getMultiplier(type, target.getType());
@@ -86,7 +86,7 @@ public class Attack implements Action{
             int expectedDamage = (int) (actualDamage / target.getActiveDefence().getDamageReductionFactor());
             actualDamage = target.getActiveDefence().reduceDamage(actualDamage, type);
 
-            System.out.println("\nPokémon " + target.getColouredName() + " defends with "
+            System.out.println("\n" + target.getColouredName() + " defends with "
                     + target.getActiveDefence().getDescription() + " reducing actual damage to "
                     + ANSI_RED + actualDamage + " HP" + ANSI_RESET + ".");
 

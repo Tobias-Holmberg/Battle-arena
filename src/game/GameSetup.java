@@ -12,8 +12,10 @@ public class GameSetup {
     private final PokemonSelector pokemonSelector;
     private final ActionSelector playerActionSelector;
     private final ActionSelector enemyActionSelector;
+    private final String playerName;
 
-    public GameSetup() {
+    public GameSetup(String playerName) {
+        this.playerName = playerName;
         Random random = new Random();
         pokemonSelector = new PokemonSelector(random);
         playerActionSelector = new HumanActionSelector();
@@ -23,9 +25,11 @@ public class GameSetup {
     public Battle createBattle() {
         printHeader("* Select your Pokémon Type *");
         Pokemon player = pokemonSelector.choosePlayerPokemon(ANSI_CYAN);
+        player.setLabel(playerName + "'s");
 
         printHeader("* Choose a Pokémon-enemy *");
         Pokemon enemy = pokemonSelector.chooseEnemyPokemon(ANSI_YELLOW);
+        enemy.setLabel("Enemy's");
 
         return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
     }

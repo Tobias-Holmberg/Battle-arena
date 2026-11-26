@@ -22,6 +22,7 @@ public abstract class Pokemon {
     private Defence activeDefence;
 
     private String ansiColourCode = ANSI_RESET;
+    private String label = "";
 
     public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
         this.name = name;
@@ -75,7 +76,7 @@ public abstract class Pokemon {
     }
 
     public String getColouredName() {
-        return ansiColourCode + name + ANSI_RESET;
+        return (ansiColourCode + label + name + ANSI_RESET).strip();
     }
 
     public void addAction (Action action){
@@ -113,11 +114,19 @@ public abstract class Pokemon {
         this.ansiColourCode = ansiColourCode;
     }
 
+    public void setLabel(String label) {
+        if(label == null || label.isBlank()) {
+            System.out.println("Empty label is not allowed");
+            return;
+        }
+        this.label = label + " ";
+    }
+
     @Override
     public String toString(){
-        return ansiColourCode + name + ANSI_RESET
+        return (ansiColourCode + label + name + ANSI_RESET
                 + " |" + ANSI_GREEN + "HP: " + currentHealth + ANSI_RESET
-                + " | " + ANSI_BLUE +"Mana: " + currentMana + ANSI_RESET + " |";
+                + " | " + ANSI_BLUE +"Mana: " + currentMana + ANSI_RESET + " |").strip();
     }
 
     public void addHP(int hp) {

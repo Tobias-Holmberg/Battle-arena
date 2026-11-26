@@ -83,7 +83,7 @@ public class Defence implements Action {
             return false;
         }
         player.setActiveDefence(this);
-        System.out.println("Pokemon " + player.getColouredName() + " sets defence " + getDescription());
+        System.out.println(player.getColouredName() + " sets defence " + getDescription());
         return true;
     }
 }
