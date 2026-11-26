@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Flareon extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Flareon extends Pokemon {
         addAction(AttackList.EMBER);
         addAction(AttackList.FIRE_FANG);
         addAction(AttackList.FLAMETHROWER);
+
+        addAction(DefenceList.GROWL);
+        addAction(DefenceList.SUNNY_DAY);
+        addAction(DefenceList.WILL_O_WISP);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

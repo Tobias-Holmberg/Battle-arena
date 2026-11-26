@@ -15,9 +15,10 @@ public class Espeon extends Pokemon {
         addAction(AttackList.PSYBEAM);
         addAction(AttackList.PSYCHIC);
 
-        addAction(DefenceList.GROWL);
+        addAction(DefenceList.CONFUSE_RAY);
         addAction(DefenceList.LIGHT_SCREEN);
         addAction(DefenceList.REFLECT);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

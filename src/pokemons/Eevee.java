@@ -16,8 +16,9 @@ public class Eevee extends Pokemon {
         addAction(AttackList.SWIFT);
 
         addAction(DefenceList.GROWL);
+        addAction(DefenceList.SAND_ATTACK);
+        addAction(DefenceList.DETECT);
         addAction(DefenceList.PROTECT);
-        addAction(DefenceList.ENDURE);
     }
 }
 /*

@@ -15,9 +15,10 @@ public class Bulbasaur extends Pokemon {
         addAction(AttackList.POISON_POWDER);
         addAction(AttackList.MEGA_DRAIN);
 
+        addAction(DefenceList.GRASSY_TERRAIN);
+        addAction(DefenceList.TOXIC);
+        addAction(DefenceList.LEECH_SEED);
         addAction(DefenceList.SLEEP_POWDER);
-        addAction(DefenceList.GROWL);
-        addAction(DefenceList.AMNESIA);
     }
 }
 /*
