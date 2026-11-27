@@ -21,6 +21,8 @@ public abstract class Pokemon {
     private final List<Action> actions = new ArrayList<>();
     private Defence activeDefence;
 
+    private String ansiColourCode = ANSI_RESET;
+
     public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
         this.name = name;
         this.type = type;
@@ -72,6 +74,10 @@ public abstract class Pokemon {
         return activeDefence;
     }
 
+    public String getColouredName() {
+        return ansiColourCode + name + ANSI_RESET;
+    }
+
     public void addAction (Action action){
         actions.add(action);
     }
@@ -99,11 +105,19 @@ public abstract class Pokemon {
         activeDefence = defence;
     }
 
+    public void setAnsiColourCode(String ansiColourCode) {
+      //  if (ansiColourCode == null || !ansiColourCode.matches("\u001B\\[[;\\d]*m")) {
+      //      throw new IllegalArgumentException("Invalid ANSI colour code: " + ansiColourCode);
+      //  }
+
+        this.ansiColourCode = ansiColourCode;
+    }
+
     @Override
     public String toString(){
-        return getName() + ANSI_RESET
-                + " |" + ANSI_GREEN + "HP: " + getCurrentHealth() + ANSI_RESET
-                + " | " + ANSI_BLUE +"Mana: " + getCurrentMana() + ANSI_RESET + " |";
+        return ansiColourCode + name + ANSI_RESET
+                + " |" + ANSI_GREEN + "HP: " + currentHealth + ANSI_RESET
+                + " | " + ANSI_BLUE +"Mana: " + currentMana + ANSI_RESET + " |";
     }
 
     public void addHP(int hp) {

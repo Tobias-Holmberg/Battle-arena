@@ -18,44 +18,49 @@ public class PokemonSelector {
         this.random = random;
     }
 
-    public Pokemon choosePlayerPokemon() {
+    public Pokemon choosePlayerPokemon(String pokemonColour) {
 
         ElementType pokemonType = choosePokemonType();
         List<PokemonSpecies> availablePokemonSpecies = getPokemonSpeciesByType(pokemonType);
 
         if (availablePokemonSpecies.isEmpty()) {
             System.out.println("No available Pokémons of this type");
-            return choosePlayerPokemon();
+            return choosePlayerPokemon(pokemonColour);
         }
 
+        Pokemon pokemon;
         if (availablePokemonSpecies.size() == 1) {
-            return availablePokemonSpecies.get(0).create();
+            pokemon = availablePokemonSpecies.get(0).create();
+        } else {
+            PokemonSpecies selectedSpecies = choosePokemonSpecies(availablePokemonSpecies);
+            pokemon = selectedSpecies.create();
         }
 
-        PokemonSpecies selectedSpecies = choosePokemonSpecies(availablePokemonSpecies);
-        Pokemon pokemon = selectedSpecies.create();
-        System.out.println("\nYou chose the " + pokemon + "\n");
+        pokemon.setAnsiColourCode(pokemonColour);
+
+        System.out.println("\nYou chose Pokémon " + pokemon);
         return pokemon;
     }
   
-    public Pokemon chooseEnemyPokemon() {
+    public Pokemon chooseEnemyPokemon(String pokemonColour) {
         System.out.println("1. Choose enemy Pokémon");
         System.out.println("2. Random enemy Pokémon");
 
-        int choice = validator.InputHelper.readIntInInterval("Choice: ",1, 2);
+        int choice = validator.InputHelper.readIntInInterval("\nChoice: ",1, 2);
 
         if (choice == 1) {
-            return choosePlayerPokemon();
+            return choosePlayerPokemon(pokemonColour);
         } else {
-            return getRandomPokemon();
+            return getRandomPokemon(pokemonColour);
         }
     }
   
     //
-    private Pokemon getRandomPokemon() {
+    private Pokemon getRandomPokemon(String pokemonColour) {
         int index = random.nextInt(PokemonSpecies.values().length);
         Pokemon pokemon = PokemonSpecies.values()[index].create();
-        System.out.println("\nA wild " + pokemon  + " appeared!\n");
+        pokemon.setAnsiColourCode(pokemonColour);
+        System.out.println("\nA wild " + pokemon  + " appeared!");
         return pokemon;
     }
 
@@ -71,7 +76,7 @@ public class PokemonSelector {
                 System.out.println();
             }
         }
-        return validator.InputHelper.chooseElementType("\nEnter type: ");
+        return validator.InputHelper.chooseElementType("\n\nEnter type: ");
     }
 
     private List<PokemonSpecies> getPokemonSpeciesByType(ElementType type) {
@@ -92,7 +97,7 @@ public class PokemonSelector {
             System.out.println((i + 1) + ". " + speciesList.get(i));
         }
 
-        int choice = validator.InputHelper.readIntInInterval("Choice: ",1, speciesList.size());
+        int choice = validator.InputHelper.readIntInInterval("\nChoice: ",1, speciesList.size());
         return speciesList.get(choice - 1);
     }
 

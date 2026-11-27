@@ -2,6 +2,7 @@ package actions;
 
 import pokemons.ElementType;
 import pokemons.Pokemon;
+import static utils.AnsiColours.*;
 
 public class Defence implements Action {
     private static final double MAX_DAMAGE_REDUCTION_FACTOR = 1000;
@@ -46,12 +47,13 @@ public class Defence implements Action {
 
     @Override
     public String getDescription() {
-        return type + " " + name;
+        return ANSI_CYAN + name + ANSI_RESET;
     }
 
     @Override
     public String getStats() {
-        return "Reduction: " + damageReductionFactor + "   Mana: " + manaCost;
+        return type + " | " + ANSI_CYAN + "Damping: " + damageReductionFactor + ANSI_RESET
+                + " | " + ANSI_BLUE + "Mana: " + manaCost + ANSI_RESET;
     }
 
     @Override
@@ -81,7 +83,7 @@ public class Defence implements Action {
             return false;
         }
         player.setActiveDefence(this);
-        System.out.println("Pokemon " + player.getName() + " sets defence " + getDescription());
+        System.out.println("Pokemon " + player.getColouredName() + " sets defence " + getDescription());
         return true;
     }
 }

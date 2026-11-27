@@ -2,6 +2,8 @@ package actions;
 
 import pokemons.Pokemon;
 
+import static utils.AnsiColours.*;
+
 public class Mana implements Action{
 
     private final ManaPotionType manaPotionType;
@@ -16,12 +18,14 @@ public class Mana implements Action{
     // Mana Utskrift
     @Override
     public String getDescription() {
-        return "Mana potion " + manaPotionType;
+        return ANSI_BLUE + manaPotionType + " potion +" + manaPotionType.getPotionVolume() + " Mana" + ANSI_RESET;
+        //return "Mana potion " + manaPotionType;
     }
 
     @Override
     public String getStats() {
-        return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: " + potionAmount;
+        return  "Available: " + ANSI_GREEN + potionAmount + ANSI_RESET;
+        //return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: " + potionAmount;
     }
 
 //-------------------------------------------------------------------------------------------------------
@@ -49,7 +53,7 @@ public class Mana implements Action{
         }
 
         if (player.getCurrentMana() == player.getMaxMana()) {
-            System.out.println("Pokémon " + player.getName() + " already has full mana.");
+            System.out.println("Pokémon " + player.getColouredName() + " already has full mana.");
             return false;
         }
 
@@ -60,11 +64,13 @@ public class Mana implements Action{
         player.addMana(manaPotionType.getPotionVolume());
         potionAmount--;
 
-        System.out.println("Pokémon " + player.getName() + " restores its mana using a " + manaPotionType + " potion.");
+        System.out.println("Pokémon " + player.getColouredName() + " restores its mana using a "
+                + getDescription() + ".");
 
         if (potionAmount == 0) {
             player.getActions().remove(this);
-            System.out.println("Pokémon " + player.getName() + " has run out of " + manaPotionType + " potions.");
+            System.out.println("Pokémon " + player.getColouredName() + " has run out of "
+                    + ANSI_BLUE + manaPotionType + ANSI_RESET + " potions.");
         }
         return true;
     }
