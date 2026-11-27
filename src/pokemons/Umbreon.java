@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Umbreon extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Umbreon extends Pokemon {
         addAction(AttackList.PURSUIT);
         addAction(AttackList.BITE);
         addAction(AttackList.DARK_PULSE);
+
+        addAction(DefenceList.TAUNT);
+        addAction(DefenceList.CONFUSE_RAY);
+        addAction(DefenceList.LIGHT_SCREEN);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

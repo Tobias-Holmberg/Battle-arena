@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Jolteon extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Jolteon extends Pokemon {
         addAction(AttackList.THUNDER_SHOCK);
         addAction(AttackList.THUNDER_FANG);
         addAction(AttackList.THUNDER);
+
+        addAction(DefenceList.SAND_ATTACK);
+        addAction(DefenceList.LIGHT_SCREEN);
+        addAction(DefenceList.THUNDER_WAVE);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

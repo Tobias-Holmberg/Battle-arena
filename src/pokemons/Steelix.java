@@ -1,6 +1,7 @@
 package pokemons;
 
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Steelix extends Pokemon {
 
@@ -14,6 +15,11 @@ public class Steelix extends Pokemon {
         addAction(AttackList.ROCK_THROW);
         addAction(AttackList.CRUNCH);
         addAction(AttackList.EARTHQUAKE);
+
+        addAction(DefenceList.SANDSTORM);
+        addAction(DefenceList.HARDEN);
+        addAction(DefenceList.IRON_DEFENSE);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Mew extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Mew extends Pokemon {
         addAction(AttackList.CONFUSION);
         addAction(AttackList.ANCIENT_POWER);
         addAction(AttackList.PSYCHIC);
+
+        addAction(DefenceList.LIGHT_SCREEN);
+        addAction(DefenceList.REFLECT);
+        addAction(DefenceList.AMNESIA);
+        addAction(DefenceList.COSMIC_POWER);
     }
 }
 /*

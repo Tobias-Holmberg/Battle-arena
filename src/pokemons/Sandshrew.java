@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Sandshrew extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Sandshrew extends Pokemon {
         addAction(AttackList.SAND_ATTACK);
         addAction(AttackList.ROLLOUT);
         addAction(AttackList.EARTHQUAKE);
+
+        addAction(DefenceList.SAND_ATTACK);
+        addAction(DefenceList.SANDSTORM);
+        addAction(DefenceList.DEFENSE_CURL);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

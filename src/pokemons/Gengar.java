@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Gengar extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Gengar extends Pokemon {
         addAction(AttackList.POISON_JAB);
         addAction(AttackList.SHADOW_BALL);
         addAction(AttackList.DARK_PULSE);
+
+        addAction(DefenceList.CONFUSE_RAY);
+        addAction(DefenceList.TOXIC);
+        addAction(DefenceList.WILL_O_WISP);
+        addAction(DefenceList.DESTINY_BOND);
     }
 }
 /*

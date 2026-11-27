@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Pinsir extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Pinsir extends Pokemon {
         addAction(AttackList.BUG_BITE);
         addAction(AttackList.SUBMISSION);
         addAction(AttackList.X_SCISSOR);
+
+        addAction(DefenceList.HARDEN);
+        addAction(DefenceList.BULK_UP);
+        addAction(DefenceList.IRON_DEFENSE);
+        addAction(DefenceList.DETECT);
     }
 }
 /*
