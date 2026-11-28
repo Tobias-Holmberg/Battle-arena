@@ -26,8 +26,8 @@ public class AttackList {
     public static final Attack SUBMISSION = new Attack("Submission", ElementType.FIGHTING, 22, 8);
     public static final Attack KARATE_CHOP = new Attack("Karate Chop", ElementType.FIGHTING, 15, 4);
     public static final Attack LOW_SWEEP = new Attack("Low Sweep", ElementType.FIGHTING, 18, 6);
-    public static final Attack SEISMIC_TOSS = new Attack("Seismic Toss", ElementType.FIGHTING, 15, 8);
-    public static final Attack DYNAMIC_PUNCH = new Attack("Dynamic Punch", ElementType.FIGHTING, 15, 12);
+    public static final Attack SEISMIC_TOSS = new Attack("Seismic Toss", ElementType.FIGHTING, 20, 7);
+    public static final Attack DYNAMIC_PUNCH = new Attack("Dynamic Punch", ElementType.FIGHTING, 25, 12);
 
     //FIRE ATTACKS
     public static final Attack EMBER = new Attack("Ember", ElementType.FIRE, 15, 5);
@@ -46,7 +46,7 @@ public class AttackList {
 
     //GRASS ATTACKS
     public static final Attack RAZOR_LEAF = new Attack("Razor Leaf", ElementType.GRASS, 15, 5);
-    public static final Attack MEGA_DRAIN = new Attack("Mega Drain", ElementType.GRASS, 12, 6);
+    public static final Attack MEGA_DRAIN = new Attack("Mega Drain", ElementType.GRASS, 17, 6);
 
     //GROUND ATTACKS
     public static final Attack SAND_ATTACK = new Attack("Sand Attack", ElementType.GROUND, 13, 4);
@@ -60,7 +60,7 @@ public class AttackList {
     public static final Attack ICE_BEAM = new Attack("Ice Beam", ElementType.ICE, 25, 10);
 
     //NORMAL ATTACKS
-    public static final Attack QUICK_ATTACK = new Attack("Quick Attack", ElementType.NORMAL, 10, 3);
+    public static final Attack QUICK_ATTACK = new Attack("Quick Attack", ElementType.NORMAL, 12, 4);
     public static final Attack TACKLE = new Attack("Tackle", ElementType.NORMAL, 10, 3);
     public static final Attack SCRATCH = new Attack("Scratch", ElementType.NORMAL, 10, 3);
     public static final Attack POUND = new Attack("Pound", ElementType.NORMAL, 10, 3);

@@ -1,6 +1,7 @@
 package pokemons;
 
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Koffing extends Pokemon {
 
@@ -14,6 +15,11 @@ public class Koffing extends Pokemon {
         addAction(AttackList.SMOG);
         addAction(AttackList.SLUDGE);
         addAction(AttackList.SLUDGE_BOMB);
+
+        addAction(DefenceList.TOXIC);
+        addAction(DefenceList.HAZE);
+        addAction(DefenceList.WILL_O_WISP);
+        addAction(DefenceList.TOXIC_SPIKES);
 
     }
 }

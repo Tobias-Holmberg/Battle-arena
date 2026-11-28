@@ -33,7 +33,7 @@ public class Ui {
 
     private void startNewGame() {
         String playerName = validator.InputHelper.readUserName("\nEnter your name", 15);
-        GameSetup gameSetup = new GameSetup();
+        GameSetup gameSetup = new GameSetup(playerName);
         Battle battle = gameSetup.createBattle();
         GameRunner gameRunner = new GameRunner(playerName);
         gameRunner.run(battle);

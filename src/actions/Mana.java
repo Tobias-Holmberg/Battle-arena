@@ -53,7 +53,7 @@ public class Mana implements Action{
         }
 
         if (player.getCurrentMana() == player.getMaxMana()) {
-            System.out.println("Pokémon " + player.getColouredName() + " already has full mana.");
+            System.out.println(player.getColouredName() + " already has full mana.");
             return false;
         }
 
@@ -64,12 +64,12 @@ public class Mana implements Action{
         player.addMana(manaPotionType.getPotionVolume());
         potionAmount--;
 
-        System.out.println("Pokémon " + player.getColouredName() + " restores its mana using a "
+        System.out.println(player.getColouredName() + " restores its mana using a "
                 + getDescription() + ".");
 
         if (potionAmount == 0) {
             player.getActions().remove(this);
-            System.out.println("Pokémon " + player.getColouredName() + " has run out of "
+            System.out.println(player.getColouredName() + " has run out of "
                     + ANSI_BLUE + manaPotionType + ANSI_RESET + " potions.");
         }
         return true;

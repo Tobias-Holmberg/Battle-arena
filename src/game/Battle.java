@@ -6,6 +6,13 @@ import pokemons.Pokemon;
 import static utils.AnsiColours.*;
 
 public class Battle {
+
+    private static final String SEPARATOR_LINE =
+            "--------------------------------------------------------------------------------------\n";
+    private static final String SEPARATOR_ENEMY_TURN =
+            "-------------------------------------Enemy's turn-------------------------------------\n";
+
+
     private final int numActionsPerTurn = 2;
     private final Pokemon player1;
     private final Pokemon player2;
@@ -36,6 +43,8 @@ public class Battle {
                 break;
             }
 
+            printSeparatorBetweenTurns();
+
             playTurn(player2, player1, player2Selector);
         }
 
@@ -43,9 +52,13 @@ public class Battle {
         return getBattleResultMessage(player1, player2, round);
     }
 
-    private static void printRoundInfo(int round) {
-        System.out.println("-----------------------------------------------------------------------------");
+    private void printRoundInfo(int round) {
+        System.out.println(SEPARATOR_LINE);
         System.out.println(ANSI_GREEN + "Round " + round + ANSI_RESET + "\n");
+    }
+
+    private void printSeparatorBetweenTurns() {
+        System.out.println(SEPARATOR_ENEMY_TURN);
     }
 
     private String getBattleResultMessage(Pokemon player1, Pokemon player2, int numRounds) {

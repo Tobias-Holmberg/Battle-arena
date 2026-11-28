@@ -14,6 +14,11 @@ import actions.DefenceList;
             addAction(AttackList.ICE_SHARD);
             addAction(AttackList.AIR_CUTTER);
             addAction(AttackList.ICE_BEAM);
+
+            addAction(DefenceList.MIST);
+            addAction(DefenceList.TAILWIND);
+            addAction(DefenceList.SNOWSCAPE);
+            addAction(DefenceList.FEATHER_DANCE);
         }
     }
 /*

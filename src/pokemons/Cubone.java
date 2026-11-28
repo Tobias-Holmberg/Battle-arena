@@ -14,10 +14,11 @@ public class Cubone extends Pokemon {
         addAction(AttackList.HEADBUTT);
         addAction(AttackList.BONEMERANG);
         addAction(AttackList.EARTHQUAKE);
-        addAction(AttackList.TACKLE);
 
-        addAction(DefenceList.GROWL);
-        addAction(DefenceList.DETECT);
+        addAction(DefenceList.SAND_ATTACK);
+        addAction(DefenceList.SANDSTORM);
+        addAction(DefenceList.PROTECT);
+        addAction(DefenceList.ENDURE);
     }
 }
 /*

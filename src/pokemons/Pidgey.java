@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Pidgey extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Pidgey extends Pokemon {
         addAction(AttackList.GUST);
         addAction(AttackList.WING_ATTACK);
         addAction(AttackList.FLY);
+
+        addAction(DefenceList.SAND_ATTACK);
+        addAction(DefenceList.TAILWIND);
+        addAction(DefenceList.FEATHER_DANCE);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

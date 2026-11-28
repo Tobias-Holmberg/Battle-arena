@@ -14,8 +14,9 @@ public class Charmander extends Pokemon {
         addAction(AttackList.FIRE_FANG);
         addAction(AttackList.FLAMETHROWER);
 
-        addAction(DefenceList.GROWL);
+        addAction(DefenceList.SUNNY_DAY);
         addAction(DefenceList.SMOKESCREEN);
+        addAction(DefenceList.WILL_O_WISP);
         addAction(DefenceList.PROTECT);
     }
 }

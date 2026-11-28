@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Machamp extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Machamp extends Pokemon {
         addAction(AttackList.LOW_SWEEP);
         addAction(AttackList.SEISMIC_TOSS);
         addAction(AttackList.DYNAMIC_PUNCH);
+
+        addAction(DefenceList.COACHING);
+        addAction(DefenceList.BULK_UP);
+        addAction(DefenceList.QUICK_GUARD);
+        addAction(DefenceList.DETECT);
     }
 }
 /*

@@ -14,6 +14,11 @@ public class Dratini extends Pokemon {
         addAction(AttackList.TWISTER);
         addAction(AttackList.SLAM);
         addAction(AttackList.DRAGON_PULSE);
+
+        addAction(DefenceList.MIST);
+        addAction(DefenceList.DRAGON_DANCE);
+        addAction(DefenceList.THUNDER_WAVE);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

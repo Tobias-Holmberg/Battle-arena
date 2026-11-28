@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Vaporeon extends Pokemon {
 
@@ -13,6 +14,11 @@ public class Vaporeon extends Pokemon {
         addAction(AttackList.WATER_GUN);
         addAction(AttackList.BITE);
         addAction(AttackList.AQUA_TAIL);
+
+        addAction(DefenceList.HAZE);
+        addAction(DefenceList.RAIN_DANCE);
+        addAction(DefenceList.ACID_ARMOR);
+        addAction(DefenceList.PROTECT);
     }
 }
 /*

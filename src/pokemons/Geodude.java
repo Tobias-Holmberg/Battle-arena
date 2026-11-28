@@ -1,5 +1,6 @@
 package pokemons;
 import actions.AttackList;
+import actions.DefenceList;
 
 public class Geodude extends Pokemon {
     private static final int MAX_HEALTH = 125;
@@ -12,6 +13,12 @@ public class Geodude extends Pokemon {
         addAction(AttackList.MUD_SLAP);
         addAction(AttackList.ROLLOUT);
         addAction(AttackList.ROCK_SLIDE);
+
+        addAction(DefenceList.SANDSTORM);
+        addAction(DefenceList.DEFENSE_CURL);
+        addAction(DefenceList.IRON_DEFENSE);
+        addAction(DefenceList.PROTECT);
+
     }
 }
 /*
