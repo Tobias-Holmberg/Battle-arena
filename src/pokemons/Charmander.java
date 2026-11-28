@@ -4,7 +4,7 @@ import actions.DefenceList;
 
 public class Charmander extends Pokemon {
     private static final int MAX_HEALTH = 105;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 30;
 
     public Charmander() {
         super(PokemonSpecies.CHARMANDER, ElementType.FIRE, MAX_HEALTH, MAX_MANA);

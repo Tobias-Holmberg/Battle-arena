@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Bulbasaur extends Pokemon {
 
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 32;
 
     public Bulbasaur() {
         super(PokemonSpecies.BULBASAUR, ElementType.GRASS, MAX_HEALTH, MAX_MANA);

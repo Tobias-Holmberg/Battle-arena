@@ -4,7 +4,7 @@ import actions.DefenceList;
 
 public class Geodude extends Pokemon {
     private static final int MAX_HEALTH = 125;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 26;
 
     public Geodude() {
         super(PokemonSpecies.GEODUDE, ElementType.ROCK, MAX_HEALTH, MAX_MANA);

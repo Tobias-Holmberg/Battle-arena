@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Machamp extends Pokemon {
 
     private static final int MAX_HEALTH = 130;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 27;
 
     public Machamp() {
         super(PokemonSpecies.MACHAMP, ElementType.FIGHTING, MAX_HEALTH, MAX_MANA);

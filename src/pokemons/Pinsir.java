@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Pinsir extends Pokemon {
 
     private static final int MAX_HEALTH = 125;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 29;
 
     public Pinsir() {
         super(PokemonSpecies.PINSIR, ElementType.BUG, MAX_HEALTH, MAX_MANA);

@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Gengar extends Pokemon {
 
     private static final int MAX_HEALTH = 120;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 46;
 
     public Gengar() {
         super(PokemonSpecies.GENGAR, ElementType.GHOST, MAX_HEALTH, MAX_MANA);

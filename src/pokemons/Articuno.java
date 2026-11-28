@@ -5,7 +5,7 @@ import actions.DefenceList;
     public class Articuno extends Pokemon {
 
         private static final int MAX_HEALTH = 135;
-        private static final int MAX_MANA = 25;
+        private static final int MAX_MANA = 48;
 
         public Articuno() {
             super(PokemonSpecies.ARTICUNO, ElementType.ICE, MAX_HEALTH, MAX_MANA);
