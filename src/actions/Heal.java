@@ -18,8 +18,6 @@ public class Heal implements Action{
     @Override
     public String getDescription(){
         return ANSI_GREEN + potion + " potion +" + potion.getPotionVolume() + " HP" + ANSI_RESET;
-        //" Health Potion " + potion + " HP: " + potion.getPotionVolume();
-        //potion + " + HP : " + potion.getPotionVolume();
     }
 
     @Override

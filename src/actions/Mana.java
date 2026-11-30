@@ -19,13 +19,11 @@ public class Mana implements Action{
     @Override
     public String getDescription() {
         return ANSI_BLUE + manaPotionType + " potion +" + manaPotionType.getPotionVolume() + " Mana" + ANSI_RESET;
-        //return "Mana potion " + manaPotionType;
     }
 
     @Override
     public String getStats() {
         return  "Available: " + ANSI_GREEN + potionAmount + ANSI_RESET;
-        //return "+Mana: " + manaPotionType.getPotionVolume() + "   Available: " + potionAmount;
     }
 
 //-------------------------------------------------------------------------------------------------------
