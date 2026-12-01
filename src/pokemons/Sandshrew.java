@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Sandshrew extends Pokemon {
 
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 27;
 
     public Sandshrew() {
         super(PokemonSpecies.SANDSHREW, ElementType.GROUND, MAX_HEALTH, MAX_MANA);

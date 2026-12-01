@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Flareon extends Pokemon {
 
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 38;
 
     public Flareon() {
         super(PokemonSpecies.FLAREON, ElementType.FIRE, MAX_HEALTH, MAX_MANA);

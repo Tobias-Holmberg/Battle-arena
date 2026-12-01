@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Jolteon extends Pokemon {
 
     private static final int MAX_HEALTH = 110;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 42;
 
     public Jolteon() {
         super(PokemonSpecies.JOLTEON, ElementType.ELECTRIC, MAX_HEALTH, MAX_MANA);

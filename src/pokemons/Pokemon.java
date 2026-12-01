@@ -32,9 +32,6 @@ public abstract class Pokemon {
         currentHealth = maxHealth;
         currentMana = maxMana;
 
-        addAction(new Attack("Base Attack", ElementType.NORMAL, 3, 0));
-        addAction(new Defence("Base Defence", ElementType.NORMAL,  1.1, 0));
-
         addAction(new Heal(HealPotionType.SMALL));
         addAction(new Heal(HealPotionType.MEDIUM));
         addAction(new Heal(HealPotionType.LARGE));
@@ -76,7 +73,7 @@ public abstract class Pokemon {
     }
 
     public String getColouredName() {
-        return (ansiColourCode + label + name + ANSI_RESET).strip();
+        return ansiColourCode + label + name + ANSI_RESET;
     }
 
     public void addAction (Action action){
@@ -107,9 +104,9 @@ public abstract class Pokemon {
     }
 
     public void setAnsiColourCode(String ansiColourCode) {
-      //  if (ansiColourCode == null || !ansiColourCode.matches("\u001B\\[[;\\d]*m")) {
-      //      throw new IllegalArgumentException("Invalid ANSI colour code: " + ansiColourCode);
-      //  }
+        if (ansiColourCode == null || !ansiColourCode.matches("\u001B\\[[;\\d]*m")) {
+            throw new IllegalArgumentException("Invalid ANSI colour code: " + ansiColourCode);
+        }
 
         this.ansiColourCode = ansiColourCode;
     }
@@ -124,9 +121,9 @@ public abstract class Pokemon {
 
     @Override
     public String toString(){
-        return (ansiColourCode + label + name + ANSI_RESET
-                + " |" + ANSI_GREEN + "HP: " + currentHealth + ANSI_RESET
-                + " | " + ANSI_BLUE +"Mana: " + currentMana + ANSI_RESET + " |").strip();
+        return ansiColourCode + label + name + ANSI_RESET
+                + " | " + ANSI_GREEN + "HP: " + currentHealth + ANSI_RESET
+                + " | " + ANSI_BLUE +"Mana: " + currentMana + ANSI_RESET + " |";
     }
 
     public void addHP(int hp) {

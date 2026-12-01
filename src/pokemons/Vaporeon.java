@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Vaporeon extends Pokemon {
 
     private static final int MAX_HEALTH = 130;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 46;
 
     public Vaporeon() {
         super(PokemonSpecies.VAPOREON, ElementType.WATER, MAX_HEALTH, MAX_MANA);

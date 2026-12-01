@@ -6,7 +6,7 @@ import actions.DefenceList;
 public class Steelix extends Pokemon {
 
     private static final int MAX_HEALTH = 140;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 32;
 
     public Steelix() {
         super(PokemonSpecies.STEELIX, ElementType.STEEL, MAX_HEALTH, MAX_MANA);

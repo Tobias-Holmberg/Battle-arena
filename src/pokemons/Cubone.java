@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Cubone extends Pokemon {
 
     private static final int MAX_HEALTH = 120;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 28;
 
     public Cubone() {
         super(PokemonSpecies.CUBONE, ElementType.GROUND, MAX_HEALTH, MAX_MANA);

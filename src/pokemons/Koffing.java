@@ -6,7 +6,7 @@ import actions.DefenceList;
 public class Koffing extends Pokemon {
 
     private static final int MAX_HEALTH = 115;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 34;
 
     public Koffing() {
         super(PokemonSpecies.KOFFING, ElementType.POISON, MAX_HEALTH, MAX_MANA);

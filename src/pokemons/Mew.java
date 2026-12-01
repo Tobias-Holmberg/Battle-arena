@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Mew extends Pokemon {
 
     private static final int MAX_HEALTH = 135;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 50;
 
     public Mew() {
         super(PokemonSpecies.MEW, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);

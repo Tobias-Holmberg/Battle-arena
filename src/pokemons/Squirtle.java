@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Squirtle extends Pokemon {
 
     private static final int MAX_HEALTH = 120;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 34;
 
     public Squirtle() {
         super(PokemonSpecies.SQUIRTLE, ElementType.WATER, MAX_HEALTH, MAX_MANA);

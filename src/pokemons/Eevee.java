@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Eevee extends Pokemon {
 
     private static final int MAX_HEALTH = 110;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 30;
 
     public Eevee() {
         super(PokemonSpecies.EEVEE, ElementType.NORMAL, MAX_HEALTH, MAX_MANA);

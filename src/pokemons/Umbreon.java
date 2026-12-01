@@ -5,7 +5,7 @@ import actions.DefenceList;
 public class Umbreon extends Pokemon {
 
     private static final int MAX_HEALTH = 140;
-    private static final int MAX_MANA = 25;
+    private static final int MAX_MANA = 44;
 
     public Umbreon() {
         super(PokemonSpecies.UMBREON, ElementType.DARK, MAX_HEALTH, MAX_MANA);
