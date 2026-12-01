@@ -1,3 +1,5 @@
+import ui.Ui;
+
 import java.util.NoSuchElementException;
 
 public class Main {
