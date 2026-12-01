@@ -3,9 +3,11 @@ package network;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -19,18 +21,6 @@ public class GameServer {
             "\n--------------------------------------------------------------------------------------------------";
     private final Path historyFile = Path.of(HISTORY_FILENAME);
 
-    public static boolean hasMatchResults() {
-        try (BufferedReader in = Files.newBufferedReader(Path.of(HISTORY_FILENAME))) {
-            // skip two header lines
-            in.readLine();
-            in.readLine();
-            return in.readLine() != null;
-        } catch (IOException e) {
-            System.out.println("Error while checking history file: " + e.getMessage());
-            return false;
-        }
-    }
-
     public void startServer() {
         //Initialize history file
         if (!initializeHistoryFile()) {
@@ -42,8 +32,10 @@ public class GameServer {
 
             while (true) {
                 try (Socket client = serverSocket.accept();
-                     BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-                     PrintWriter out = new PrintWriter(client.getOutputStream(), true)) {
+                     BufferedReader in = new BufferedReader(
+                             new InputStreamReader(client.getInputStream(), StandardCharsets.UTF_8));
+                     PrintWriter out = new PrintWriter(
+                             new OutputStreamWriter(client.getOutputStream(), StandardCharsets.UTF_8),true)) {
 
                     System.out.println("Client connected");
 
@@ -51,7 +43,7 @@ public class GameServer {
 
                     if(message != null) {
                         Files.writeString(historyFile, message + System.lineSeparator(),
-                                StandardOpenOption.APPEND);
+                                StandardCharsets.UTF_8, StandardOpenOption.APPEND);
                         out.println("OK");
                     }
 
@@ -69,7 +61,7 @@ public class GameServer {
         try {
             if (Files.notExists(historyFile)) {
                 Files.writeString(historyFile, HISTORY_HEADER + System.lineSeparator(),
-                        StandardOpenOption.CREATE);
+                        StandardCharsets.UTF_8, StandardOpenOption.CREATE);
                 System.out.println("History file created.");
             }
             return true;
