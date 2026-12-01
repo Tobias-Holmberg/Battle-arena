@@ -7,7 +7,7 @@ public enum ManaPotionType {
     LARGE(15, 2);
 
     private final int potionVolume; //amount of mana restored
-    private int amountPotions;
+    private final int amountPotions;
 
     ManaPotionType(int potionVolume, int amountPotions) {
         this.potionVolume = potionVolume;

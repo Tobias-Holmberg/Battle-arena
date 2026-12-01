@@ -1,11 +1,7 @@
 package game;
 
 import pokemons.Pokemon;
-
 import java.util.Random;
-
-import static utils.AnsiColours.ANSI_CYAN;
-import static utils.AnsiColours.ANSI_YELLOW;
 
 public class GameSetup {
 

@@ -8,7 +8,7 @@ public class Espeon extends Pokemon {
     private static final int MAX_MANA = 48;
 
     public Espeon() {
-        super(PokemonSpecies.EPSEON, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
+        super(PokemonSpecies.ESPEON, ElementType.PSYCHIC, MAX_HEALTH, MAX_MANA);
 
         addAction(AttackList.QUICK_ATTACK);
         addAction(AttackList.CONFUSION);
