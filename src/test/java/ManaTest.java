@@ -1,11 +1,8 @@
-package test;
-
 import actions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pokemons.Pokemon;
 import pokemons.Umbreon;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class ManaTest {
 

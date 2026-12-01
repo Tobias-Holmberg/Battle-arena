@@ -1,13 +1,9 @@
-package test;
-
 import actions.Heal;
 import actions.HealPotionType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pokemons.Bulbasaur;
 import pokemons.Pokemon;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class HealTest {
     private Heal heal;

@@ -1,3 +1,5 @@
+package ui;
+
 import game.Battle;
 import game.GameRunner;
 import game.GameSetup;
