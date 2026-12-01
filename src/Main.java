@@ -1,7 +1,17 @@
+import java.util.NoSuchElementException;
 
 public class Main {
     public static void main(String[] args) {
-        Ui ui = new Ui();
-        ui.runMainMenu();
+
+        try {
+            Ui ui = new Ui();
+            ui.runMainMenu();
+        }
+        catch (NoSuchElementException _) {
+
+        }
+        finally {
+            System.out.println("Exiting program...");
+        }
     }
 }

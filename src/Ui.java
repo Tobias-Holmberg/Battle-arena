@@ -25,7 +25,9 @@ public class Ui {
             switch (input) {
                 case 1 -> startNewGame();
                 case 2 -> showResults();
-                case 3 -> running = false;
+                case 3 -> {
+                    running = false;
+                }
                 default -> System.out.println("Invalid option");
             }
         }
