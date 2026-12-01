@@ -2,7 +2,6 @@ package actions;
 
 public enum ManaPotionType {
 
-    // Ska vi ha 1 eller flera
     SMALL(5, 5),
     MEDIUM(10, 3),
     LARGE(15, 2);

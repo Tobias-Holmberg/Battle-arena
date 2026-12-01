@@ -13,7 +13,16 @@ public class Mana implements Action{
         manaPotionType = potion;
         potionAmount = potion.getAmountPotions();
     }
-//-------------------------------------------------------------------------------------------------------
+
+    public ManaPotionType getManaPotionType() {
+        return manaPotionType;
+    }
+
+    public int getPotionAmount() {
+        return potionAmount;
+    }
+
+    //-------------------------------------------------------------------------------------------------------
 
     // Mana Utskrift
     @Override
