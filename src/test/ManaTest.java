@@ -3,7 +3,6 @@ package test;
 import actions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import pokemons.Charmander;
 import pokemons.Pokemon;
 import pokemons.Umbreon;
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,54 +10,86 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ManaTest {
 
     private Mana smallPotion;
-    private Mana largePotion;
+    private int smallPotionVolume;
 
     private Pokemon player;
-    private Pokemon enemy;
 
     @BeforeEach
     public void setUp(){
 
         smallPotion = new Mana(ManaPotionType.SMALL);
-        largePotion = new Mana(ManaPotionType.LARGE);
+        smallPotionVolume = smallPotion.getManaPotionType().getPotionVolume();
 
         player = new Umbreon();
-        enemy = new Charmander();
     }
 
     @Test
-    void manaShouldRestoreManaByPotionType(){
+    void manaShouldRestoreManaByPotionType() {
 
-        Attack attack = AttackList.DARK_PULSE;
+        player.spendMana(smallPotionVolume + 1);
+        int manaBeforePotion = player.getCurrentMana();
 
-        int manaAtStart = player.getCurrentMana();
+        assertTrue(smallPotion.execute(player));
 
-        attack.execute(player, enemy);
-
-        int manaAfterAttack =  player.getCurrentMana();
-
-        assertTrue(manaAfterAttack < manaAtStart);
-
-        smallPotion.execute(player);
-
-        assertEquals(manaAfterAttack + ManaPotionType.SMALL.getPotionVolume(), player.getCurrentMana());
+        assertEquals(manaBeforePotion + smallPotionVolume, player.getCurrentMana());
     }
 
     @Test
-    void manaShouldNotMakeCurrentManaGreaterThanMaxMana(){
+    void manaShouldNotMakeCurrentManaGreaterThanMaxMana() {
 
-        Attack attack = AttackList.DARK_PULSE;
+        player.spendMana(1);
 
-        attack.execute(player,enemy);
-
-        largePotion.execute(player);
+        assertTrue(smallPotion.execute(player));
 
         assertEquals(player.getMaxMana(), player.getCurrentMana());
     }
 
     @Test
-    void manaShouldReturnFalseIfNullArgument(){
-        assertFalse(largePotion.execute(null));
+    void manaShouldReturnFalseIfNullArgument() {
+        assertFalse(smallPotion.execute(null));
+    }
+
+    @Test
+    void manaShouldNotBeUsedWhenFullMana() {
+        int numManaPotionsBefore = smallPotion.getPotionAmount();
+
+        assertEquals(player.getMaxMana(), player.getCurrentMana());
+        assertFalse(smallPotion.execute(player));
+        assertEquals(numManaPotionsBefore, smallPotion.getPotionAmount());
+    }
+
+    @Test
+    void  manaShouldDecreasePotionAmountAfterUse() {
+        player.spendMana(smallPotionVolume);
+        int smallPotionAmountBefore = smallPotion.getPotionAmount();
+
+        assertTrue(smallPotion.execute(player));
+        assertEquals(smallPotionAmountBefore - 1, smallPotion.getPotionAmount());
+    }
+
+    @Test
+    void manaShouldReturnFalseWhenNoPotionsLeft() {
+        while (smallPotion.getPotionAmount() > 0) {
+            player.spendMana(player.getCurrentMana());
+            assertTrue(smallPotion.execute(player));
+        }
+        player.spendMana(player.getCurrentMana());
+
+        assertEquals(0, smallPotion.getPotionAmount());
+        assertFalse(smallPotion.execute(player));
+    }
+
+    @Test
+    void manaShouldBeRemovedFromActionsWhenPotionsAreDepleted() {
+        player.addAction(smallPotion);
+        assertTrue(player.getActions().contains(smallPotion));
+
+        while (smallPotion.getPotionAmount() > 0) {
+            player.spendMana(player.getCurrentMana());
+            assertTrue(smallPotion.execute(player));
+        }
+
+        assertFalse(player.getActions().contains(smallPotion));
     }
 
 }
