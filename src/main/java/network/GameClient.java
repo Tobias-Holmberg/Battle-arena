@@ -3,8 +3,10 @@ package network;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 
 public class GameClient {
 
@@ -19,8 +21,10 @@ public class GameClient {
         }
 
         try (Socket socket = new Socket(HOST, PORT);
-            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+             PrintWriter out = new PrintWriter(
+                    new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
+             BufferedReader in = new BufferedReader(
+                     new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8))) {
 
             System.out.println("Connected to the server");
 
@@ -35,7 +39,7 @@ public class GameClient {
             }
 
         } catch (IOException e) {
-            System.out.println("Client failed to connect" + e.getMessage());
+            System.out.println("Client failed to connect: " + e.getMessage());
         }
     }
 }

@@ -9,7 +9,7 @@ public enum PokemonSpecies {
     CUBONE(ElementType.GROUND, Cubone::new),                //Ground
     DRATINI(ElementType.DRAGON, Dratini::new),              //Dragon
     EEVEE (ElementType.NORMAL, Eevee::new),                 //Normal
-    EPSEON(ElementType.PSYCHIC, Espeon::new),               //Psychic
+    ESPEON(ElementType.PSYCHIC, Espeon::new),               //Psychic
     FLAREON(ElementType.FIRE, Flareon::new),                //Fire
     GENGAR(ElementType.GHOST, Gengar::new),                 //Ghost
     GEODUDE(ElementType.ROCK, Geodude::new),                //Rock

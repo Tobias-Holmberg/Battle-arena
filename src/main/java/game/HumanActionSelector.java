@@ -13,18 +13,20 @@ public class HumanActionSelector implements ActionSelector {
 
     @Override
     public Action selectAction(Pokemon pokemon, boolean attackRequired) {
+        List<Action> availableActions = getAvailableActions(pokemon, attackRequired);
+
         if (attackRequired) {
             System.out.println("ATTACK required");
+            return chooseAction(availableActions);
         }
-        ActionType actionType = attackRequired
-                ? ActionType.ATTACK
-                : chooseActionType(pokemon);
 
-        List<Action> actions = getAvailableActions(pokemon, attackRequired).stream()
+        ActionType actionType = chooseActionType(pokemon);
+
+        List<Action> actionsOfType = availableActions.stream()
                 .filter(action -> action.getActionType() == actionType)
                 .toList();
 
-        return chooseAction(actions);
+        return chooseAction(actionsOfType);
     }
 
     private ActionType chooseActionType(Pokemon pokemon) {
@@ -45,7 +47,7 @@ public class HumanActionSelector implements ActionSelector {
     }
 
     // Skriver ut attack 1-4 bredvid varandra
-    public Action chooseAction(List<Action> actions) {
+    private Action chooseAction(List<Action> actions) {
 
         for (int i = 0; i < actions.size(); i += 4) {
             // Name

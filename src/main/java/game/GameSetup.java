@@ -1,11 +1,7 @@
 package game;
 
 import pokemons.Pokemon;
-
 import java.util.Random;
-
-import static utils.AnsiColours.ANSI_CYAN;
-import static utils.AnsiColours.ANSI_YELLOW;
 
 public class GameSetup {
 
@@ -22,20 +18,14 @@ public class GameSetup {
         enemyActionSelector = new RandomActionSelector(random);
     }
 
-    public Battle createBattle() {
-        printHeader("* Select your Pokémon Type *");
-        Pokemon player = pokemonSelector.choosePlayerPokemon(ANSI_CYAN);
+    public PokemonSelector getPokemonSelector() {
+        return pokemonSelector;
+    }
+
+    public Battle createBattle(Pokemon player, Pokemon enemy) {
         player.setLabel(playerName + "'s");
-
-        printHeader("* Choose a Pokémon-enemy *");
-        Pokemon enemy = pokemonSelector.chooseEnemyPokemon(ANSI_YELLOW);
         enemy.setLabel("Enemy's");
-
         return new Battle(player, enemy, playerActionSelector, enemyActionSelector);
     }
 
-    private void printHeader(String header) {
-        System.out.println("\n------------------------------------------------------------------------------------");
-        System.out.println(header + "\n");
-    }
 }
