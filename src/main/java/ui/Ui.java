@@ -3,11 +3,8 @@ package ui;
 import game.Battle;
 import game.GameRunner;
 import game.GameSetup;
-import game.PokemonSelector;
 import network.GameServer;
-import pokemons.ElementType;
 import pokemons.Pokemon;
-import pokemons.PokemonSpecies;
 import utils.AnsiColours;
 
 import java.io.BufferedReader;
@@ -16,7 +13,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.util.List;
 
 public class Ui {
 
