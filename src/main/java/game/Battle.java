@@ -29,6 +29,11 @@ public class Battle {
 
     // can be improved
     public String fightToTheDeath() {
+
+        if (!player1.isAlive() || !player2.isAlive()) {
+            throw new IllegalStateException("Both Pokémon must be alive before the battle starts.");
+        }
+
         printBattleStart();
         int round = 0;
 
@@ -39,7 +44,6 @@ public class Battle {
             playTurn(player1, player2, player1Selector);
 
             if (!player2.isAlive()) {
-                System.out.println(ANSI_RESET);
                 break;
             }
 
