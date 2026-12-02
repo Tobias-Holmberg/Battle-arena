@@ -2,7 +2,10 @@ package actions;
 
 import pokemons.ElementType;
 import pokemons.Pokemon;
-import static utils.AnsiColours.*;
+
+import static utils.AnsiColours.ANSI_BLUE;
+import static utils.AnsiColours.ANSI_CYAN;
+import static utils.AnsiColours.ANSI_RESET;
 
 public class Defence implements Action {
     private static final double MAX_DAMAGE_REDUCTION_FACTOR = 1000;
@@ -16,6 +19,9 @@ public class Defence implements Action {
         this.type = type;
         this.manaCost = manaCost;
 
+        if (manaCost < 0) {
+            throw new IllegalArgumentException("Negative mana cost.");
+        }
         if (damageReductionFactor < 1) {
             throw new IllegalArgumentException("Damage reduction factor should be >= 1");
         }

@@ -1,11 +1,18 @@
 package pokemons;
 
-import actions.*;
+import actions.Action;
+import actions.Defence;
+import actions.Heal;
+import actions.HealPotionType;
+import actions.Mana;
+import actions.ManaPotionType;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static utils.AnsiColours.*;
+import static utils.AnsiColours.ANSI_BLUE;
+import static utils.AnsiColours.ANSI_GREEN;
+import static utils.AnsiColours.ANSI_RESET;
 
 public abstract class Pokemon {
 
@@ -25,6 +32,10 @@ public abstract class Pokemon {
     private String label = "";
 
     public Pokemon(PokemonSpecies name, ElementType type, int maxHealth, int maxMana) {
+        if (maxHealth <= 0 || maxMana <= 0) {
+            throw new IllegalArgumentException("maxHealth and maxMana should be greater than zero.");
+        }
+
         this.name = name;
         this.type = type;
         this.maxMana = maxMana;

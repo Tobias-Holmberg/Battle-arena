@@ -2,7 +2,10 @@ package actions;
 
 import pokemons.Pokemon;
 import pokemons.ElementType;
-import static utils.AnsiColours.*;
+
+import static utils.AnsiColours.ANSI_BLUE;
+import static utils.AnsiColours.ANSI_RED;
+import static utils.AnsiColours.ANSI_RESET;
 
 public class Attack implements Action{
     private final String name;
@@ -11,6 +14,9 @@ public class Attack implements Action{
     private final int damage;
 
     public Attack(String name, ElementType type, int damage, int manaCost) {
+        if (damage < 0 || manaCost < 0) {
+            throw new IllegalArgumentException("Negative damage and/or mana cost");
+        }
         this.name = name;
         this.type = type;
         this.manaCost = manaCost;

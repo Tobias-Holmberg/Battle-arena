@@ -2,7 +2,9 @@ package actions;
 
 import pokemons.Pokemon;
 
-import static utils.AnsiColours.*;
+import static utils.AnsiColours.ANSI_BLUE;
+import static utils.AnsiColours.ANSI_GREEN;
+import static utils.AnsiColours.ANSI_RESET;
 
 public class Mana implements Action{
 
